@@ -141,6 +141,10 @@
   .order-total{display:flex;align-items:center;justify-content:space-between;background:var(--gold-tint);border:1px solid var(--gold-line);border-radius:var(--r-btn);padding:10px 14px;font-weight:900;color:var(--navy);margin:4px 0 14px}
   .order-total .t-val{font-size:1.15rem}
   .cod-note{font-size:.82rem;color:var(--muted);font-weight:700;text-align:center;margin:0 0 12px}
+  .policy-line{display:flex;gap:9px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-btn);padding:10px 12px;margin:0 0 12px}
+  .policy-line svg{width:20px;height:20px;fill:var(--navy3);flex:0 0 auto;margin-top:2px}
+  .policy-line p{margin:0;font-size:.87rem;font-weight:700;color:var(--navy);line-height:1.7}
+  .policy-line p span{color:var(--muted)}
   .submit-btn{width:100%;border:0;border-radius:var(--r-btn);background:var(--navy);color:var(--card);font-weight:900;font-size:1.05rem;padding:var(--btn-pad);cursor:pointer;min-height:var(--btn-h)}
   .submit-btn:hover{background:var(--navy2)}
   .submit-btn:disabled{opacity:.6;cursor:wait}
@@ -229,6 +233,15 @@
   .foot-link-btn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:right;min-height:0;text-decoration:underline;text-underline-offset:3px}
   .foot-link-btn:hover{color:var(--card)}
   .replace-intro{font-size:.92rem;color:var(--muted);line-height:1.8;margin:0 0 14px;font-weight:600}
+
+  /* Merchant join (closed, owner-approved) */
+  .merchant-band{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad)}
+  .merchant-band h2{margin:0 0 6px;font-size:1.2rem;font-weight:900;color:var(--navy)}
+  .merchant-band p{margin:0 0 14px;font-size:.93rem;color:var(--muted);line-height:1.8;font-weight:600;max-width:760px}
+  .merchant-open-btn{border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font-weight:900;border-radius:var(--r-btn);padding:var(--btn-pad);cursor:pointer;font-size:.92rem;min-height:var(--btn-h)}
+  .merchant-open-btn:hover{background:var(--navy);color:var(--card)}
+  .merchant-intro{font-size:.92rem;color:var(--muted);line-height:1.8;margin:0 0 14px;font-weight:600}
+  .soon-badge{display:inline-block;background:var(--gold);color:var(--on-gold);font-size:.75rem;font-weight:900;padding:3px 12px;border-radius:var(--r-pill);vertical-align:middle;margin-inline-start:8px}
 
   /* Footer */
   footer{background:var(--navy2);color:var(--on-navy);margin-top:var(--gap)}
@@ -425,7 +438,7 @@
       <div class="step">
         <div class="num">3</div>
         <h3>عاين وادفع عند الاستلام</h3>
-        <p>لما الطلب يوصلك عاينه الأول، وادفع كاش بس لو كل حاجة تمام — الإجمالي اللي شفته في الطلب هو اللي هتدفعه بالظبط.</p>
+        <p>لما الطلب يوصلك عاينه الأول، وادفع كاش بس لو كل حاجة تمام — الإجمالي اللي شفته في الطلب هو اللي هتدفعه بالظبط. وفي حالة رفض الاستلام دون سبب، تُحتسب تكلفة الشحن على العميل — أما الرفض بسبب عيب مصنعي أو تلف فلا يتحمّل العميل عنه أي شحن، وحق الاستبدال قائم كما هو.</p>
       </div>
       <div class="step">
         <div class="num">4</div>
@@ -485,6 +498,12 @@
     <p class="cc-note">لو مردّتش على مكالمة التأكيد: <b>قسم التأكيدات هيحاول يكلّمك مرة تانية</b>، وطلبك بيبقى محجوز لحد ما توصلك — مش بيتلغي ومش بيتحرك من غير تأكيدك. ولو أي حد كلّمك طالب دفع مقدم أو سعر مختلف عن إجمالي طلبك، ده مش من قسم التأكيدات ولا من نوفامارت — متدفعش، وارجع لرقم طلبك اللي وصلك هنا.</p>
   </section>
 
+  <section class="block merchant-band" id="merchant">
+    <h2>عندك منتجات وعاوز تبيع معانا؟<span class="soon-badge">قريبًا</span></h2>
+    <p>برنامج شركاء نوفامارت للتجار والمورّدين بيجهز — هيتفتح قريبًا. سيب بياناتك وهنبلّغك أول ما يفتح.</p>
+    <button type="button" class="merchant-open-btn" data-open-merchant>سجّل اهتمامك — هنبلّغك عند الفتح</button>
+  </section>
+
 </main>
 
 <nav class="appbar" aria-label="تنقّل التطبيق">
@@ -507,6 +526,7 @@
         <ul>
           <li>طلبك عند نوفامارت — من الطلب لحد الاستلام</li>
           <li><button type="button" class="foot-link-btn" data-open-replace>طلب استبدال عيب مصنعي — قدّمه من هنا برقم طلبك</button></li>
+          <li><button type="button" class="foot-link-btn" data-open-merchant>بيع مع نوفامارت</button></li>
           <li>مكالمة تأكيد من قسم التأكيدات قبل الشحن</li>
           <li>الدفع عند الاستلام — ادفع لما طلبك يوصلك</li>
           <li>توصيل لحد باب البيت في كل المحافظات</li>
@@ -573,6 +593,10 @@
           <p><b>بعد ما تدوس تأكيد:</b> قسم التأكيدات هيكلّمك في مكالمة قصيرة على الرقم ده قبل الشحن لتأكيد طلبك والعنوان وميعاد الاستلام — خلي موبايلك جاهز للرد.</p>
         </div>
         <p class="cod-note">الدفع نقدًا عند استلام طلبك — من غير أي دفع مقدم، والإجمالي اللي فوق هو كل اللي هتدفعه.</p>
+        <div class="policy-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a1 1 0 0 0-1 1v11h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-3-4zM7 18.5A1.5 1.5 0 1 1 8.5 17 1.5 1.5 0 0 1 7 18.5zm10 0A1.5 1.5 0 1 1 18.5 17 1.5 1.5 0 0 1 17 18.5zM17 12V9.5h2.5l2 2.5z"/></svg>
+          <p>في حالة رفض الاستلام عند الوصول دون سبب، يتحمّل العميل تكلفة الشحن. <span>أما الرفض بسبب عيب مصنعي أو تلف، فلا يتحمّل العميل عنه أي شحن — وحق الاستبدال قائم كما هو.</span></p>
+        </div>
         <button type="submit" class="submit-btn" id="submitBtn">تأكيد الطلب</button>
       </form>
     </div>
@@ -620,6 +644,10 @@
           <textarea id="rProblem" name="problem" required placeholder="اشرح العيب اللي لقيته في المنتج بالتفصيل — إيه اللي مش شغال أو إيه التالف بالظبط"></textarea>
         </div>
         <p class="cod-note">طلب الاستبدال بيتراجع من فريق نوفامارت، وهنكلّمك على رقم موبايلك لترتيب استلام القطعة المعيبة وتسليم القطعة السليمة.</p>
+        <div class="policy-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg>
+          <p>الاستبدال بسبب عيب مصنعي أو تلف لا يتحمّل العميل عنه أي تكلفة شحن — حق الاستبدال قائم كما هو.</p>
+        </div>
         <button type="submit" class="submit-btn" id="replaceSubmitBtn">إرسال طلب الاستبدال</button>
       </form>
     </div>
@@ -632,6 +660,39 @@
         <div class="si-steps hidden" data-install-steps></div>
       </div>
       <button type="button" id="replaceSuccessClose">تمام</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نموذج تسجيل اهتمام تاجر (قريبًا — قائمة انتظار) ===== -->
+<div class="modal-overlay hidden" id="merchantModal" role="dialog" aria-modal="true" aria-labelledby="merchantTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="merchantClose" aria-label="إغلاق">×</button>
+    <div id="merchantFormWrap">
+      <h2 id="merchantTitle">بيع مع نوفامارت — قريبًا</h2>
+      <p class="merchant-intro">برنامج شركاء نوفامارت للتجار والمورّدين بيجهز ولسه ما فتحش. سيب بياناتك وهنبلّغك على رقمك أول ما يفتح باب الانضمام.</p>
+      <div class="form-error" id="merchantError">حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.</div>
+      <form id="merchantForm" novalidate>
+        <div class="field">
+          <label for="mBizName">اسم النشاط</label>
+          <input type="text" id="mBizName" name="business_name" required placeholder="اسم المحل أو النشاط التجاري" />
+        </div>
+        <div class="field">
+          <label for="mPhone">رقم الموبايل</label>
+          <input type="tel" id="mPhone" name="phone" autocomplete="tel" inputmode="numeric" dir="ltr" style="text-align:right" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="mProductType">نوع المنتج</label>
+          <input type="text" id="mProductType" name="product_type" required placeholder="مثال: أدوات منزلية، إلكترونيات، منتجات تجميل…" />
+        </div>
+        <p class="cod-note">بياناتك بتستخدم لإبلاغك أول ما يفتح باب الانضمام بس.</p>
+        <button type="submit" class="submit-btn" id="merchantSubmitBtn">سجّل اهتمامي</button>
+      </form>
+    </div>
+    <div id="merchantSuccess" class="order-success hidden">
+      <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <p>تمام، سجلنا اهتمامك — هنبلّغك على رقمك أول ما يفتح باب الانضمام.</p>
+      <button type="button" id="merchantSuccessClose">تمام</button>
     </div>
   </div>
 </div>
@@ -1217,6 +1278,80 @@ replaceForm.addEventListener("submit", function(e){
     rBtn.disabled = false;
     rBtn.textContent = "إرسال طلب الاستبدال";
     rFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
+  });
+});
+
+/* ===== نموذج تسجيل اهتمام تاجر (قريبًا — قائمة انتظار) ===== */
+var merchantModal = document.getElementById("merchantModal");
+var merchantForm = document.getElementById("merchantForm");
+
+function openMerchant(){
+  document.getElementById("merchantFormWrap").classList.remove("hidden");
+  document.getElementById("merchantSuccess").classList.add("hidden");
+  document.getElementById("merchantError").classList.remove("show");
+  merchantForm.reset();
+  merchantModal.classList.remove("hidden");
+  document.body.classList.add("no-scroll");
+  document.getElementById("mBizName").focus();
+}
+function closeMerchant(){
+  merchantModal.classList.add("hidden");
+  document.body.classList.remove("no-scroll");
+}
+document.querySelectorAll("[data-open-merchant]").forEach(function(b){
+  b.addEventListener("click", openMerchant);
+});
+document.getElementById("merchantClose").addEventListener("click", closeMerchant);
+document.getElementById("merchantSuccessClose").addEventListener("click", closeMerchant);
+merchantModal.addEventListener("click", function(e){ if (e.target === merchantModal) closeMerchant(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !merchantModal.classList.contains("hidden")) closeMerchant(); });
+
+merchantForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  var bizName = document.getElementById("mBizName").value.trim();
+  var mPhone = document.getElementById("mPhone").value.trim();
+  var productType = document.getElementById("mProductType").value.trim();
+  var mErr = document.getElementById("merchantError");
+  function mFail(msg){
+    mErr.textContent = msg;
+    mErr.classList.add("show");
+  }
+  if (bizName.length < 3) { mFail("من فضلك اكتب اسم النشاط."); document.getElementById("mBizName").focus(); return; }
+  if (!/^01[0-9]{9}$/.test(mPhone.replace(/[\s-]/g,""))) { mFail("من فضلك اكتب رقم موبايل صحيح يبدأ بـ 01 ومن 11 رقم."); document.getElementById("mPhone").focus(); return; }
+  if (productType.length < 3) { mFail("من فضلك اكتب نوع المنتج اللي بتقدمه."); document.getElementById("mProductType").focus(); return; }
+
+  var mBtn = document.getElementById("merchantSubmitBtn");
+  mBtn.disabled = true;
+  mBtn.textContent = "جارٍ تسجيل اهتمامك…";
+  mErr.classList.remove("show");
+
+  var mPayload = {
+    "access_key": ORDER_ACCESS_KEY,
+    "subject": "اهتمام تاجر (قريبًا) — نوفامارت",
+    "from_name": "نوفامارت",
+    "نوع الطلب": "اهتمام تاجر — قائمة انتظار",
+    "اسم النشاط": bizName,
+    "رقم الموبايل": mPhone,
+    "نوع المنتج": productType
+  };
+
+  fetch(ORDER_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(mPayload)
+  }).then(function(res){
+    if (!res.ok) throw new Error("send failed");
+    return res.json();
+  }).then(function(data){
+    if (!data || data.success !== true) throw new Error("send failed");
+    document.getElementById("merchantFormWrap").classList.add("hidden");
+    document.getElementById("merchantSuccess").classList.remove("hidden");
+    mBtn.disabled = false;
+    mBtn.textContent = "سجّل اهتمامي";
+  }).catch(function(){
+    mBtn.disabled = false;
+    mBtn.textContent = "سجّل اهتمامي";
+    mFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
   });
 });
 
