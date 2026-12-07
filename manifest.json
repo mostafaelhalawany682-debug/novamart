@@ -30,5 +30,41 @@
  "scope": ".",
  "short_name": "نوفامارت",
  "start_url": "./index.html",
- "theme_color": "#16283f"
+ "theme_color": "#16283f",
+ "categories": [
+  "shopping"
+ ],
+ "screenshots": [
+  {
+   "src": "shot-home.jpg",
+   "sizes": "720x1280",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "واجهة متجر نوفامارت وعروض الشتاء"
+  },
+  {
+   "src": "shot-deals.jpg",
+   "sizes": "720x1280",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "عروض الشتاء وخصومات حقيقية"
+  },
+  {
+   "src": "shot-order.jpg",
+   "sizes": "720x1280",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "صفحة طلبك — تأكيد ومتابعة الطلب"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "عروض الشتاء",
+   "url": "./index.html#deals"
+  },
+  {
+   "name": "طلبك",
+   "url": "./index.html#myorder"
+  }
+ ]
 }
