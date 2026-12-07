@@ -665,8 +665,8 @@
         <p class="mo-policy">قبل ما تأكّد: في حالة رفض الاستلام عند الوصول دون سبب، يُسجَّل الرفض عندنا وقد يؤثر على طلباتك القادمة.</p>
         <button type="button" class="mo-confirm-btn" id="moConfirmBtn">تأكيد الطلب</button>
         <button type="button" class="mo-cancel-btn" id="moCancelBtn">إلغاء الطلب</button>
-        <p class="mo-action-note hidden" id="moActionNote"></p>
       </div>
+      <p class="mo-action-note hidden" id="moActionNote"></p>
     </div>
   </section>
 
@@ -844,7 +844,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a1 1 0 0 0-1 1v11h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-3-4zM7 18.5A1.5 1.5 0 1 1 8.5 17 1.5 1.5 0 0 1 7 18.5zm10 0A1.5 1.5 0 1 1 18.5 17 1.5 1.5 0 0 1 17 18.5zM17 12V9.5h2.5l2 2.5z"/></svg>
           <p><b>رفض الاستلام:</b> في حالة رفض الاستلام عند الوصول دون سبب، يُسجَّل الرفض عندنا، وقد يؤثر على قبول طلباتك القادمة.</p>
         </div>
-        <button type="submit" class="submit-btn" id="submitBtn">تأكيد الطلب</button>
+        <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
       </form>
     </div>
     <div id="orderSuccess" class="order-success hidden">
@@ -927,7 +927,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a1 1 0 0 0-1 1v11h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-3-4zM7 18.5A1.5 1.5 0 1 1 8.5 17 1.5 1.5 0 0 1 7 18.5zm10 0A1.5 1.5 0 1 1 18.5 17 1.5 1.5 0 0 1 17 18.5zM17 12V9.5h2.5l2 2.5z"/></svg>
             <p><b>رفض الاستلام:</b> في حالة رفض الاستلام عند الوصول دون سبب، يُسجَّل الرفض عندنا، وقد يؤثر على قبول طلباتك القادمة.</p>
           </div>
-          <button type="submit" class="submit-btn" id="cartSubmitBtn">تأكيد طلب السلة</button>
+          <button type="submit" class="submit-btn" id="cartSubmitBtn">إرسال طلب السلة</button>
         </form>
       </div>
     </div>
@@ -1489,14 +1489,15 @@ form.addEventListener("submit", function(e){
     if (!data || data.success !== true) throw new Error("send failed");
     document.getElementById("successOrderNum").textContent = orderNum;
     window.__lastOrder = { num: orderNum, phone: phone };
+    try { window.localStorage.setItem("nm_last_order", JSON.stringify({ num: orderNum, phone: phone, stage: 1, ts: Date.now() })); } catch (err) {}
     document.getElementById("successDelivery").textContent = "التوصيل المتوقع: عادةً خلال " + zone.days + " بعد التأكيد.";
     document.getElementById("orderFormWrap").classList.add("hidden");
     document.getElementById("orderSuccess").classList.remove("hidden");
     btn.disabled = false;
-    btn.textContent = "تأكيد الطلب";
+    btn.textContent = "إرسال الطلب";
   }).catch(function(){
     btn.disabled = false;
-    btn.textContent = "تأكيد الطلب";
+    btn.textContent = "إرسال الطلب";
     fail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
   });
 });
@@ -1763,7 +1764,7 @@ cartForm.addEventListener("submit", function(e){
     errBox.classList.add("show");
   }
   var keys = Object.keys(cartItems);
-  if (!keys.length) { cFail("سلتك فاضية — ضيف منتج الأول قبل تأكيد الطلب."); return; }
+  if (!keys.length) { cFail("سلتك فاضية — ضيف منتج الأول قبل إرسال الطلب."); return; }
   if (name.length < 3) { cFail("من فضلك اكتب الاسم بالكامل."); document.getElementById("cName").focus(); return; }
   if (!validSaPhone(phone)) { cFail("من فضلك اكتب رقم جوال سعودي صحيح يبدأ بـ 05 ومن ١٠ أرقام (أو بصيغة +966)."); document.getElementById("cPhone").focus(); return; }
   if (city.length < 2) { cFail("من فضلك اكتب المدينة أو المنطقة."); document.getElementById("cCity").focus(); return; }
@@ -1784,16 +1785,17 @@ cartForm.addEventListener("submit", function(e){
     if (!data || data.success !== true) throw new Error("send failed");
     document.getElementById("cartSuccessOrderNum").textContent = orderNum;
     window.__lastOrder = { num: orderNum, phone: phone };
+    try { window.localStorage.setItem("nm_last_order", JSON.stringify({ num: orderNum, phone: phone, stage: 1, ts: Date.now() })); } catch (err) {}
     document.getElementById("cartSuccessDelivery").textContent = "التوصيل المتوقع: عادةً خلال " + zone.days + " بعد التأكيد.";
     document.getElementById("cartFormWrap").classList.add("hidden");
     document.getElementById("cartSuccess").classList.remove("hidden");
     btn.disabled = false;
-    btn.textContent = "تأكيد طلب السلة";
+    btn.textContent = "إرسال طلب السلة";
     cartItems = {};
     cartSaveSync();
   }).catch(function(){
     btn.disabled = false;
-    btn.textContent = "تأكيد طلب السلة";
+    btn.textContent = "إرسال طلب السلة";
     cFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
   });
 });
@@ -2036,7 +2038,7 @@ cartForm.addEventListener("submit", function(e){
 
 <script>
 /* صفحة طلبك — تأكيد ومتابعة داخل المتجر (نموذج التأكيد داخل التطبيق، قرار المستخدم 2026-12-07).
-   الحالة تُقرأ من /api/order-status (statuses.json) بشرط تطابق رقم الطلب + رقم الموبايل كاملين.
+   الحالة تُقرأ أولًا من سجل الجهاز المحلي (nm_last_order) ثم تُحدَّث من /api/order-status (statuses.json)، بشرط تطابق رقم الطلب + رقم الجوال كاملين.
    التأكيد/الإلغاء يُرسَل كنموذج Web3Forms بموضوع «تأكيد طلب — نوفامارت» لصندوق التشغيل. */
 (function(){
   "use strict";
@@ -2099,20 +2101,33 @@ cartForm.addEventListener("submit", function(e){
     card.classList.remove("hidden");
   }
 
+  function localOrder(num, phone){
+    try {
+      var raw = window.localStorage.getItem("nm_last_order");
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || normNum(o.num) !== num || normPhone(o.phone) !== phone) return null;
+      if (o.ts && (Date.now() - o.ts) > 72 * 3600 * 1000) return null;
+      return { orderNum: num, phone: phone, stage: (typeof o.stage === "number" ? o.stage : 1), cancelled: !!o.cancelled, summary: "طلب مسجّل من هذا الجهاز — أكّده من هنا الآن.", local: true };
+    } catch (err) { return null; }
+  }
+
   function lookup(num, phone){
     hideError();
     card.classList.add("hidden");
     lookupBtn.disabled = true;
     lookupBtn.textContent = "جارٍ البحث…";
+    var lo = localOrder(num, phone);
+    if (lo) render(lo);
     fetch("/api/order-status", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({ orderNum: num, phone: phone })
     }).then(function(r){ return r.json(); }).then(function(data){
       if (data && data.found) { data.phone = phone; render(data); }
-      else showError();
+      else if (!lo) showError();
     }).catch(function(){
-      showError("حصلت مشكلة في الاتصال — حاول مرة تانية بعد لحظة.");
+      if (!lo) showError("حدثت مشكلة في الاتصال — حاول مرة أخرى بعد لحظة.");
     }).then(function(){
       lookupBtn.disabled = false;
       lookupBtn.textContent = "اعرض حالة طلبي";
@@ -2145,12 +2160,25 @@ cartForm.addEventListener("submit", function(e){
     };
     nmSubmit(payload).then(function(data){
       if (!data || data.success !== true) throw new Error("send failed");
+      try {
+        var raw2 = window.localStorage.getItem("nm_last_order");
+        if (raw2) {
+          var o2 = JSON.parse(raw2);
+          if (o2 && normNum(o2.num) === normNum(current.orderNum)) {
+            if (action === "تأكيد الطلب") o2.stage = 2;
+            if (action === "إلغاء الطلب") o2.cancelled = true;
+            window.localStorage.setItem("nm_last_order", JSON.stringify(o2));
+            current.stage = o2.stage; current.cancelled = !!o2.cancelled;
+          }
+        }
+      } catch (err) {}
+      render(current);
       note.textContent = action === "تأكيد الطلب"
-        ? "تم استلام تأكيدك — طلبك هيبدأ تجهيزه، وتابع حالته من الصفحة دي."
-        : "تم استلام طلب الإلغاء — لو طلبك لسه ما اتشحنش هيتلغي، وحالته هتتحدث هنا في الصفحة دي.";
+        ? "تم استلام تأكيدك — سيبدأ تجهيز طلبك، وتابع حالته من هذه الصفحة."
+        : "تم استلام طلب الإلغاء — إذا كان طلبك لم يُشحن بعد فسيتم إلغاؤه، وستتحدث حالته هنا في هذه الصفحة.";
       note.classList.remove("hidden");
     }).catch(function(){
-      note.textContent = "حصلت مشكلة بسيطة في الإرسال — حاول مرة تانية بعد لحظة.";
+      note.textContent = "حدثت مشكلة بسيطة في الإرسال — حاول مرة أخرى بعد لحظة.";
       note.classList.remove("hidden");
       btn.disabled = false;
       if (other) other.disabled = false;
@@ -2163,6 +2191,9 @@ cartForm.addEventListener("submit", function(e){
   document.querySelectorAll("[data-track-order]").forEach(function(el){
     el.addEventListener("click", function(){
       var last = window.__lastOrder;
+      if (!last || !last.num) {
+        try { var raw3 = window.localStorage.getItem("nm_last_order"); if (raw3) last = JSON.parse(raw3); } catch (err) {}
+      }
       if (!last || !last.num) return;
       numInput.value = last.num;
       phoneInput.value = normPhone(last.phone || "");
