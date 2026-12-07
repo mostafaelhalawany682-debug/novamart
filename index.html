@@ -365,6 +365,36 @@
   .faq-item[open] .faq-q::after{transform:rotate(180deg)}
   .faq-a{padding:0 14px 14px;color:var(--ink);font-size:.92rem;line-height:1.9}
   .faq-a p{margin:0}
+
+  /* ===== سلة التسوق ===== */
+  .cart-btn{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--on-gold);border:0;border-radius:var(--r-pill);font-weight:900;padding:8px 18px;cursor:pointer;min-height:2.6rem;font-size:.95rem;position:relative}
+  .cart-btn:hover{background:var(--gold-dark)}
+  .cart-btn svg{width:21px;height:21px;fill:var(--on-gold)}
+  .cart-count{position:absolute;top:-7px;inset-inline-end:-5px;background:var(--brand);color:#fff;font-size:.72rem;font-weight:900;min-width:20px;height:20px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--navy)}
+  .add-cart-btn{margin-top:8px;border:1.5px solid var(--navy);border-radius:var(--r-btn);font-weight:900;padding:var(--btn-pad);min-height:var(--btn-h);text-align:center;width:100%;display:block;font-size:.95rem;cursor:pointer;background:var(--card);color:var(--navy)}
+  .add-cart-btn:hover{background:var(--navy);color:var(--card)}
+  .hero-card .add-cart-btn{width:auto;margin-top:0}
+  .cart-lines{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .cart-line{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:10px}
+  .cart-line img{width:56px;height:56px;border-radius:var(--r-btn);object-fit:contain;background:var(--card);padding:4px;flex:0 0 auto}
+  .cart-line .cl-body{flex:1;min-width:0}
+  .cart-line .cl-name{font-weight:800;font-size:.9rem;line-height:1.5}
+  .cart-line .cl-unit{font-size:.82rem;color:var(--muted);font-weight:700}
+  .cart-line .cl-bundle{font-size:.8rem;color:var(--green);font-weight:800}
+  .cart-line .cl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;flex-wrap:wrap}
+  .qty-ctrl{display:inline-flex;align-items:center;gap:7px}
+  .qty-ctrl button{width:2.3rem;height:2.3rem;min-height:2.3rem;border:1.5px solid var(--line-dark);background:var(--card);color:var(--navy);border-radius:var(--r-btn);font-size:1.05rem;font-weight:900;cursor:pointer;line-height:1;padding:0}
+  .qty-ctrl button:hover{border-color:var(--gold-dark)}
+  .qty-ctrl .qv{min-width:1.6rem;text-align:center;font-weight:900;color:var(--navy)}
+  .cl-total{font-weight:900;color:var(--navy);font-size:1rem}
+  .cart-remove{border:0;background:none;color:var(--deal);font-weight:800;font-size:.83rem;cursor:pointer;padding:2px 4px;min-height:0;text-decoration:underline;text-underline-offset:3px}
+  .cart-empty{text-align:center;padding:22px 10px 8px}
+  .cart-empty p{font-size:1rem;font-weight:800;color:var(--navy);line-height:1.8;margin:0 0 14px}
+  .cart-empty button{border:0;border-radius:var(--r-btn);background:var(--gold);color:var(--on-gold);font-weight:900;padding:var(--btn-pad);min-height:var(--btn-h);cursor:pointer}
+  .cart-empty button:hover{background:var(--gold-dark)}
+  #cartToast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:var(--navy);color:var(--card);font-weight:800;font-size:.9rem;padding:10px 20px;border-radius:var(--r-pill);z-index:130;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 4px 16px rgba(10,22,38,.35);max-width:92vw;text-align:center}
+  #cartToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(min-width:901px){#cartToast{bottom:28px}}
 </style>
 </head>
 <body>
@@ -379,6 +409,7 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand"><span class="logo-lockup" dir="ltr"><img class="logo-badge" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+CiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0OCIgcj0iNDgiIGZpbGw9IiNmZjZhMDAiLz4KICA8IS0tIFdoaXRlIGZvdXItcG9pbnQgbm92YSBzdGFyOyBpdHMgYm90dG9tIHBvaW50IGV4dGVuZHMgZG93biBpbnRvIHRoZSBiYWcgLS0+CiAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTQ4IDE1IFE1MS42IDM0LjQgNzEgMzggUTUyLjQgNDEuNCA0OS4yIDU5IEw0Ni44IDU5IFE0My42IDQxLjQgMjUgMzggUTQ0LjQgMzQuNCA0OCAxNSBaIi8+CiAgPCEtLSBXaGl0ZSBzaG9wcGluZyBiYWcgdGhlIHN0YXIncyBib3R0b20gcG9pbnQgZmxvd3MgaW50byAtLT4KICA8cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMzQuNSA1NyBMNjEuNSA1NyBMNjQgNzguNSBRNjQuNCA4MiA2MC44IDgyIEwzNS4yIDgyIFEzMS42IDgyIDMyIDc4LjUgWiIvPgogIDwhLS0gQmFnIGhhbmRsZSBjdXQgb3V0IGluIG9yYW5nZSAtLT4KICA8cGF0aCBkPSJNNDAuNSA1OS41IGE3LjUgNi41IDAgMCAxIDE1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNmEwMCIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" /><span class="logo-word">n<span class="logo-o">o<svg class="logo-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 Q13.2 10.8 23 12 Q13.2 13.2 12 23 Q10.8 13.2 1 12 Q10.8 10.8 12 1 Z"/></svg></span>vamart</span></span><small>جمعنالك الأسواق في مكان واحد</small></div>
+      <button type="button" class="cart-btn" id="cartOpenBtn" aria-label="فتح سلة التسوق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.16 14h9.69c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.3 5H5.21l-.94-2H1v2h2l3.6 7.59L5.24 17A2 2 0 0 0 7 20h12v-2H7.42a.25.25 0 0 1-.22-.37z"/></svg><span>السلة</span><span class="cart-count hidden" id="cartCount">0</span></button>
     </div>
   </div>
 </header>
@@ -604,7 +635,7 @@
       </details>
       <details class="faq-item">
         <summary class="faq-q">أقدر أطلب قطعتين أو أكتر؟</summary>
-        <div class="faq-a"><p>أيوه — منتجات مختارة عليها سعر خاص للقطعتين بيظهر في صفحة المنتج، وتقدر كمان تزود الكمية من نموذج الطلب نفسه.</p></div>
+        <div class="faq-a"><p>أيوه — أضف أي منتجات للسلة واطلبها كلها مرة واحدة بشحن واحد، ومنتجات مختارة عليها سعر خاص للقطعتين بيتحسب تلقائيًا في السلة.</p></div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">أثبّت تطبيق نوفامارت ازاي؟</summary>
@@ -810,6 +841,78 @@
       <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
       <p>تمام، سجلنا اهتمامك — هنبلّغك على رقمك أول ما يفتح باب الانضمام.</p>
       <button type="button" id="merchantSuccessClose">تمام</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== سلة التسوق ===== -->
+<div id="cartToast" role="status" aria-live="polite"></div>
+<div class="modal-overlay hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="cartClose" aria-label="إغلاق">×</button>
+    <div id="cartFormWrap">
+      <h2 id="cartTitle">سلة التسوق</h2>
+      <div class="cart-empty hidden" id="cartEmpty">
+        <p>سلتك فاضية دلوقتي.<br/>شوف منتجاتنا واختار اللي يعجبك، وادفع عند الاستلام.</p>
+        <button type="button" id="cartEmptyShop">تصفح المتجر</button>
+      </div>
+      <div id="cartMain">
+        <div class="cart-lines" id="cartLines"></div>
+        <div class="form-error" id="cartError">حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.</div>
+        <form id="cartForm" novalidate>
+          <div class="field">
+            <label for="cName">الاسم بالكامل</label>
+            <input type="text" id="cName" name="name" autocomplete="name" required placeholder="اكتب اسمك بالكامل" />
+          </div>
+          <div class="field">
+            <label for="cPhone">رقم الموبايل</label>
+            <input type="tel" id="cPhone" name="phone" autocomplete="tel" inputmode="numeric" dir="ltr" style="text-align:right" required placeholder="01xxxxxxxxx" />
+          </div>
+          <div class="field">
+            <label for="cGov">المحافظة</label>
+            <select id="cGov" name="gov" required>
+              <option value="">اختر المحافظة…</option>
+            </select>
+            <div class="delivery-hint" id="cartDeliveryHint"></div>
+          </div>
+          <div class="field">
+            <label for="cAddress">العنوان بالتفصيل</label>
+            <textarea id="cAddress" name="address" autocomplete="street-address" required placeholder="الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة"></textarea>
+          </div>
+          <div class="sum-row"><span>سعر المنتجات</span><span id="cartSumSubtotal"></span></div>
+          <div class="sum-row"><span>الشحن</span><span id="cartSumShipping">يُحسب بعد اختيار المحافظة</span></div>
+          <div class="order-total"><span>الإجمالي عند الاستلام</span><span class="t-val" id="cartSumTotal"></span></div>
+          <div class="confirm-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>
+            <p><b>بعد ما تدوس تأكيد:</b> قسم التأكيدات هيكلّمك في مكالمة قصيرة على الرقم ده قبل الشحن لتأكيد طلبك والعنوان وميعاد الاستلام — خلي موبايلك جاهز للرد.</p>
+          </div>
+          <p class="cod-note">الدفع نقدًا عند استلام طلبك — من غير أي دفع مقدم، والإجمالي اللي فوق هو كل اللي هتدفعه.</p>
+          <div class="policy-line">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a1 1 0 0 0-1 1v11h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-3-4zM7 18.5A1.5 1.5 0 1 1 8.5 17 1.5 1.5 0 0 1 7 18.5zm10 0A1.5 1.5 0 1 1 18.5 17 1.5 1.5 0 0 1 17 18.5zM17 12V9.5h2.5l2 2.5z"/></svg>
+            <p>في حالة رفض الاستلام عند الوصول دون سبب — بما فيها إن المنتج سليم بس مش عاجبك — تُحتسب تكلفة الشحن على العميل. <span>أما الرفض بسبب عيب مصنعي أو تلف فلا يتحمّل العميل عنه أي شحن، وحق الاستبدال قائم كما هو.</span></p>
+          </div>
+          <button type="submit" class="submit-btn" id="cartSubmitBtn">تأكيد طلب السلة</button>
+        </form>
+      </div>
+    </div>
+    <div id="cartSuccess" class="order-success hidden">
+      <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <div class="order-num">رقم طلبك: <span id="cartSuccessOrderNum"></span></div>
+      <p>تم استلام طلبك بنجاح عند <b>نوفامارت</b>.<br/>الخطوة الجاية هي <b>مكالمة التأكيد من قسم التأكيدات</b> على رقم موبايلك — خليك جاهز للرد، لأن الطلب مش بيتحرك غير بعد تأكيدك في المكالمة دي.<br/><span id="cartSuccessDelivery"></span></p>
+      <div class="success-steps">
+        <h3>هيحصل إيه بعد كده؟</h3>
+        <ol>
+          <li><b>مكالمة تأكيد من قسم التأكيدات</b> — هتراجع معاك المنتجات والعنوان وميعاد الاستلام والإجمالي النهائي، وتذكر رقم طلبك.</li>
+          <li><b>التجهيز والشحن</b> — طلبك بيتحرك بعد تأكيدك على طول.</li>
+          <li><b>التسليم والدفع</b> — مندوب شركة الشحن يوصّلك لحد الباب، تعاين وتدفع الإجمالي المتفق عليه بس.</li>
+        </ol>
+      </div>
+      <div class="success-install" data-install-block>
+        <p class="si-text">ثبّت تطبيق نوفامارت: العروض الجديدة توصلك أول بأول — ومتابعة طلبك وتأكيده بيتموا معاك خطوة بخطوة على واتساب.</p>
+        <button type="button" class="si-btn" data-install-trigger>ثبّت التطبيق</button>
+        <div class="si-steps hidden" data-install-steps></div>
+      </div>
+      <button type="button" id="cartSuccessClose">تمام</button>
     </div>
   </div>
 </div>
@@ -1073,7 +1176,8 @@ function cardHTML(p, idx){
     '<div class="imgbox"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" /></div>' +
     '<div class="body"><span class="p-cat">' + catName(p.cat) + '</span><h3>' + esc(p.name) + '</h3>' +
     descHTML + badge + priceRow +
-    '<button type="button" class="buy-btn" data-buy="' + idx + '">اشتري دلوقتي</button></div></article>';
+    '<button type="button" class="buy-btn" data-buy="' + idx + '">اشتري دلوقتي</button>' +
+    '<button type="button" class="add-cart-btn" data-add-cart="' + idx + '">أضف للسلة</button></div></article>';
 }
 
 function renderDeals(){
@@ -1128,7 +1232,8 @@ function heroCardHTML(p, idx){
     '<p class="h-meta"><b>المواصفات:</b> ' + esc(p.specs) + '<br/><b>محتوى العلبة:</b> ' + esc(p.box) + '</p>' +
     '<div class="h-foot">' + heroPriceHTML(p) +
     '<span class="h-bundle">باقة قطعتين بـ ' + fmt(p.bundle2) + ' — وفّر ' + fmt(p.price * 2 - p.bundle2) + '</span>' +
-    '<button type="button" class="buy-btn h-buy" data-buy="' + idx + '">اشتري دلوقتي</button></div></div></article>';
+    '<button type="button" class="buy-btn h-buy" data-buy="' + idx + '">اشتري دلوقتي</button>' +
+    '<button type="button" class="add-cart-btn" data-add-cart="' + idx + '">أضف للسلة</button></div></div></article>';
 }
 
 function renderHeroes(){
@@ -1527,6 +1632,293 @@ merchantForm.addEventListener("submit", function(e){
   renderDeals();
   tickCountdown();
   setInterval(tickCountdown, 1000);
+})();
+</script>
+
+<script>
+/* ============================================================
+   سلة التسوق: سلة محلية محفوظة على جهاز العميل نفسه
+   (localStorage) فبتفضل موجودة بعد تحديث الصفحة أو قفلها.
+   الأسعار بتتحسب بنفس دالة الطلب المفرد (priceFor) — شاملة
+   سعر باقة القطعتين وسعر عرض الشتاء — والشحن مرة واحدة
+   على الطلب كله حسب نطاق المحافظة. طلب السلة بيتبعت بنفس
+   قناة الطلبات (Web3Forms) وبنود قصيرة منفصلة (بند 1…بند 10)
+   عشان قيم الحقول الطويلة بتفعّل فلتر الحماية وترفض الطلب.
+   ============================================================ */
+var CART_KEY = "nm_cart_v1";
+var CART_MAX_DISTINCT = 10;
+var CART_MAX_QTY = 20;
+var cartItems = {};
+
+function cartStoreGet(){ try { return window.localStorage.getItem(CART_KEY); } catch (err) { return null; } }
+function cartStoreSet(){ try { window.localStorage.setItem(CART_KEY, JSON.stringify(cartItems)); } catch (err) {} }
+
+function cartLoad(){
+  cartItems = {};
+  try {
+    var raw = cartStoreGet();
+    if (!raw) return;
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return;
+    Object.keys(parsed).forEach(function(k){
+      var idx = parseInt(k, 10);
+      var q = parseInt(parsed[k], 10);
+      if (PRODUCTS[idx] && q >= 1) cartItems[idx] = Math.min(q, CART_MAX_QTY);
+    });
+  } catch (err) { cartItems = {}; }
+}
+function cartDistinct(){ return Object.keys(cartItems).length; }
+function cartCountTotal(){
+  var n = 0;
+  Object.keys(cartItems).forEach(function(k){ n += cartItems[k]; });
+  return n;
+}
+function cartSubtotal(){
+  var sum = 0;
+  Object.keys(cartItems).forEach(function(k){ sum += priceFor(PRODUCTS[k], cartItems[k]); });
+  return sum;
+}
+function cartLineText(p, qty){
+  return p.code + " ×" + qty + " = " + priceFor(p, qty) + " ج";
+}
+function buildCartPayload(lines, cust, orderNum){
+  var zone = zoneOf(cust.gov);
+  var subtotal = 0;
+  lines.forEach(function(l){ subtotal += priceFor(l.product, l.qty); });
+  var payload = {
+    "access_key": ORDER_ACCESS_KEY,
+    "subject": "طلب سلة جديد — نوفامارت",
+    "from_name": "نوفامارت",
+    "رقم الطلب": orderNum
+  };
+  var codes = [];
+  lines.forEach(function(l, i){
+    payload["بند " + (i + 1)] = cartLineText(l.product, l.qty);
+    codes.push(l.product.code);
+  });
+  payload["إجمالي المنتجات"] = fmt(subtotal);
+  payload["الشحن"] = fmt(zone.fee) + " (" + zone.name + ")";
+  payload["الإجمالي النهائي"] = fmt(subtotal + zone.fee);
+  payload["مدة التوصيل المتوقعة"] = zone.days + " بعد تأكيد الطلب";
+  payload["خطوة التأكيد"] = "مكالمة تأكيد من قسم التأكيدات قبل الشحن";
+  payload["تعريف المتصل"] = "يعرّف نفسه بقسم التأكيدات ويذكر رقم الطلب وتفاصيله";
+  payload["تنبيه التأكيد"] = "لا يتحرك الطلب قبل تأكيد العميل في المكالمة";
+  payload["اسم العميل"] = cust.name;
+  payload["رقم الموبايل"] = cust.phone;
+  payload["المحافظة"] = cust.gov;
+  payload["العنوان بالتفصيل"] = cust.address;
+  payload["أكواد المنتجات"] = codes.join(", ");
+  return payload;
+}
+
+var cartOverlay = document.getElementById("cartModal");
+var cartForm = document.getElementById("cartForm");
+var cartToastTimer = null;
+
+function cartToast(msg){
+  var t = document.getElementById("cartToast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  if (cartToastTimer) clearTimeout(cartToastTimer);
+  cartToastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function cartBadgeSync(){
+  var badge = document.getElementById("cartCount");
+  if (!badge) return;
+  var n = cartCountTotal();
+  badge.textContent = n;
+  badge.classList.toggle("hidden", n === 0);
+}
+function cartSaveSync(){
+  cartStoreSet();
+  cartBadgeSync();
+  renderCartLines();
+  updateCartTotal();
+}
+function addToCart(idx){
+  var p = PRODUCTS[idx];
+  if (!p) return;
+  if (!cartItems[idx] && cartDistinct() >= CART_MAX_DISTINCT) {
+    cartToast("السلة فيها " + CART_MAX_DISTINCT + " منتجات مختلفة كحد أقصى — كمّل طلبك الحالي الأول، وبعدين اطلب الباقي في طلب جديد.");
+    openCart();
+    return;
+  }
+  var q = (cartItems[idx] || 0) + 1;
+  if (q > CART_MAX_QTY) q = CART_MAX_QTY;
+  cartItems[idx] = q;
+  cartSaveSync();
+  cartToast("اتضاف للسلة: " + p.name);
+}
+
+function renderCartLines(){
+  var wrap = document.getElementById("cartLines");
+  var empty = document.getElementById("cartEmpty");
+  var main = document.getElementById("cartMain");
+  var keys = Object.keys(cartItems);
+  if (!keys.length) {
+    wrap.innerHTML = "";
+    empty.classList.remove("hidden");
+    main.classList.add("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  main.classList.remove("hidden");
+  wrap.innerHTML = keys.map(function(k){
+    var p = PRODUCTS[k];
+    var q = cartItems[k];
+    var s = salePrice(p);
+    var unitTxt = s !== null ? fmt(effPrice(p)) + " بدل " + fmt(p.price) + " — عرض الشتاء" : fmt(effPrice(p));
+    var bundleNote = (p.bundle2 && q >= 2) ? '<div class="cl-bundle">اتطبق سعر باقة القطعتين تلقائيًا</div>' : "";
+    return '<div class="cart-line">' +
+      '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" />' +
+      '<div class="cl-body"><div class="cl-name">' + esc(p.name) + '</div>' +
+      '<div class="cl-unit">سعر القطعة: ' + unitTxt + '</div>' + bundleNote +
+      '<div class="cl-foot"><span class="qty-ctrl">' +
+      '<button type="button" data-cart-dec="' + k + '" aria-label="تقليل الكمية">−</button>' +
+      '<span class="qv">' + q + '</span>' +
+      '<button type="button" data-cart-inc="' + k + '" aria-label="زيادة الكمية">+</button>' +
+      '<button type="button" class="cart-remove" data-cart-remove="' + k + '">حذف</button></span>' +
+      '<span class="cl-total">' + fmt(priceFor(p, q)) + '</span></div>' +
+      '</div></div>';
+  }).join("");
+}
+
+function updateCartTotal(){
+  var subtotal = cartSubtotal();
+  var gov = document.getElementById("cGov").value;
+  var shipEl = document.getElementById("cartSumShipping");
+  var hint = document.getElementById("cartDeliveryHint");
+  var total = subtotal;
+  if (gov) {
+    var z = zoneOf(gov);
+    shipEl.textContent = fmt(z.fee);
+    total += z.fee;
+    hint.textContent = "التوصيل المتوقع (" + z.name + "): " + z.days + " بعد تأكيد الطلب.";
+  } else {
+    shipEl.textContent = "يُحسب بعد اختيار المحافظة";
+    hint.textContent = "";
+  }
+  document.getElementById("cartSumSubtotal").textContent = fmt(subtotal);
+  document.getElementById("cartSumTotal").textContent = gov ? fmt(total) : "بانتظار اختيار المحافظة";
+}
+
+function openCart(){
+  cartForm.reset();
+  document.getElementById("cartFormWrap").classList.remove("hidden");
+  document.getElementById("cartSuccess").classList.add("hidden");
+  document.getElementById("cartError").classList.remove("show");
+  renderCartLines();
+  updateCartTotal();
+  cartOverlay.classList.remove("hidden");
+  document.body.classList.add("no-scroll");
+}
+function closeCart(){
+  cartOverlay.classList.add("hidden");
+  document.body.classList.remove("no-scroll");
+}
+
+document.getElementById("cartOpenBtn").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+document.getElementById("cartSuccessClose").addEventListener("click", closeCart);
+document.getElementById("cartEmptyShop").addEventListener("click", function(){
+  closeCart();
+  document.getElementById("shop").scrollIntoView({behavior:"smooth", block:"start"});
+});
+cartOverlay.addEventListener("click", function(e){ if (e.target === cartOverlay) closeCart(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !cartOverlay.classList.contains("hidden")) closeCart(); });
+document.getElementById("cGov").addEventListener("change", updateCartTotal);
+
+document.getElementById("cartLines").addEventListener("click", function(e){
+  var inc = e.target.closest("button[data-cart-inc]");
+  var dec = e.target.closest("button[data-cart-dec]");
+  var rem = e.target.closest("button[data-cart-remove]");
+  if (inc) {
+    var i1 = inc.getAttribute("data-cart-inc");
+    if (cartItems[i1] < CART_MAX_QTY) cartItems[i1] += 1;
+    cartSaveSync();
+  } else if (dec) {
+    var i2 = dec.getAttribute("data-cart-dec");
+    if (cartItems[i2] > 1) cartItems[i2] -= 1;
+    cartSaveSync();
+  } else if (rem) {
+    delete cartItems[rem.getAttribute("data-cart-remove")];
+    cartSaveSync();
+  }
+});
+
+["grid", "heroesGrid", "dealsGrid"].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) el.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-add-cart]");
+    if (b) addToCart(parseInt(b.getAttribute("data-add-cart"), 10));
+  });
+});
+
+cartForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("cName").value.trim();
+  var phone = document.getElementById("cPhone").value.trim();
+  var gov = document.getElementById("cGov").value;
+  var address = document.getElementById("cAddress").value.trim();
+  var errBox = document.getElementById("cartError");
+  function cFail(msg){
+    errBox.textContent = msg;
+    errBox.classList.add("show");
+  }
+  var keys = Object.keys(cartItems);
+  if (!keys.length) { cFail("سلتك فاضية — ضيف منتج الأول قبل تأكيد الطلب."); return; }
+  if (name.length < 3) { cFail("من فضلك اكتب الاسم بالكامل."); document.getElementById("cName").focus(); return; }
+  if (!/^01[0-9]{9}$/.test(phone.replace(/[\s-]/g,""))) { cFail("من فضلك اكتب رقم موبايل صحيح يبدأ بـ 01 ومن 11 رقم."); document.getElementById("cPhone").focus(); return; }
+  if (!gov) { cFail("من فضلك اختر المحافظة."); document.getElementById("cGov").focus(); return; }
+  if (address.length < 8) { cFail("من فضلك اكتب العنوان بالتفصيل عشان الطلب يوصلك بسرعة."); document.getElementById("cAddress").focus(); return; }
+
+  var btn = document.getElementById("cartSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "جارٍ إرسال الطلب…";
+  errBox.classList.remove("show");
+
+  var lines = keys.map(function(k){ return { product: PRODUCTS[k], qty: cartItems[k] }; });
+  var orderNum = "NM-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(10 + Math.random() * 90);
+  var payload = buildCartPayload(lines, { name: name, phone: phone, gov: gov, address: address }, orderNum);
+  var zone = zoneOf(gov);
+
+  fetch(ORDER_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function(res){
+    if (!res.ok) throw new Error("send failed");
+    return res.json();
+  }).then(function(data){
+    if (!data || data.success !== true) throw new Error("send failed");
+    document.getElementById("cartSuccessOrderNum").textContent = orderNum;
+    document.getElementById("cartSuccessDelivery").textContent = "التوصيل المتوقع لمحافظتك (" + gov + "): " + zone.days + " بعد التأكيد.";
+    document.getElementById("cartFormWrap").classList.add("hidden");
+    document.getElementById("cartSuccess").classList.remove("hidden");
+    btn.disabled = false;
+    btn.textContent = "تأكيد طلب السلة";
+    cartItems = {};
+    cartSaveSync();
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = "تأكيد طلب السلة";
+    cFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
+  });
+});
+
+/* ===== تهيئة السلة: محافظات نموذج السلة + استرجاع السلة المحفوظة ===== */
+(function(){
+  var govSel = document.getElementById("cGov");
+  GOVS.forEach(function(g){
+    var opt = document.createElement("option");
+    opt.value = g; opt.textContent = g;
+    govSel.appendChild(opt);
+  });
+  cartLoad();
+  cartBadgeSync();
+  renderCartLines();
+  updateCartTotal();
 })();
 </script>
 
