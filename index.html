@@ -267,6 +267,7 @@
   .merchant-open-btn{border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font-weight:900;border-radius:var(--r-btn);padding:var(--btn-pad);cursor:pointer;font-size:.92rem;min-height:var(--btn-h)}
   .merchant-open-btn:hover{background:var(--navy);color:var(--card)}
   .merchant-intro{font-size:.92rem;color:var(--muted);line-height:1.8;margin:0 0 14px;font-weight:600}
+  .empty-msg .merchant-open-btn{margin-top:12px}
   .soon-badge{display:inline-block;background:var(--gold);color:var(--on-gold);font-size:.75rem;font-weight:900;padding:3px 12px;border-radius:var(--r-pill);vertical-align:middle;margin-inline-start:8px}
 
   /* Footer */
@@ -644,6 +645,12 @@
     </div>
   </section>
 
+  <section class="block merchant-band" id="request-product">
+    <h2>مش لاقي اللي بتدور عليه؟</h2>
+    <p>المتجر بيكبر بطلباتكم — اطلب منتج وهنراجع إضافته.</p>
+    <button type="button" class="merchant-open-btn" data-open-request>اطلب منتج</button>
+  </section>
+
 </main>
 
 <nav class="appbar" aria-label="تنقّل التطبيق">
@@ -666,6 +673,7 @@
         <ul>
           <li>طلبك عند نوفامارت — من الطلب لحد الاستلام</li>
           <li><a href="#askus">اسألنا — إجابات فورية على أسئلتك</a></li>
+          <li><a href="#request-product">اطلب منتج</a></li>
           <li><button type="button" class="foot-link-btn" data-open-replace>طلب استبدال عيب مصنعي — قدّمه من هنا برقم طلبك</button></li>
           <li><button type="button" class="foot-link-btn" data-open-merchant>بيع مع نوفامارت</button></li>
           <li>مكالمة تأكيد من قسم التأكيدات قبل الشحن</li>
@@ -883,6 +891,39 @@
       <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
       <p>استلمنا طلبك وانضم لقائمة الانتظار. بنراجع كل الطلبات وبنتواصل مع المقبولين عند بدء التعاقدات — التقديم لا يعني قبولًا تلقائيًا.</p>
       <button type="button" id="merchantSuccessClose">تمام</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نموذج اطلب منتج (المتجر بيكبر بطلباتكم) ===== -->
+<div class="modal-overlay hidden" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="requestClose" aria-label="إغلاق">×</button>
+    <div id="requestFormWrap">
+      <h2 id="requestTitle">اطلب منتج</h2>
+      <p class="merchant-intro">المتجر بيكبر بطلباتكم — اكتب اسم المنتج اللي بتدور عليه وهنراجع إضافته. بنراجع كل الطلبات، والمنتجات اللي بتعدي معايير الجودة والسعر عندنا بنضيفها للمتجر.</p>
+      <div class="form-error" id="requestError">حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.</div>
+      <form id="requestForm" novalidate>
+        <div class="field">
+          <label for="rProductName">اسم المنتج</label>
+          <input type="text" id="rProductName" name="product_name" required maxlength="90" placeholder="اسم المنتج اللي بتدور عليه" />
+        </div>
+        <div class="field">
+          <label for="rDetails">تفاصيل إضافية (اختياري)</label>
+          <input type="text" id="rDetails" name="details" maxlength="90" placeholder="أي تفاصيل تساعدنا نلاقيه — ماركة، استخدام، لون…" />
+        </div>
+        <div class="field">
+          <label for="rqPhone">رقم الموبايل (اختياري)</label>
+          <input type="tel" id="rqPhone" name="phone" autocomplete="tel" inputmode="numeric" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" />
+          <p class="cod-note">اختياري: لو عاوز نبلّغك لما المنتج يتوفر.</p>
+        </div>
+        <button type="submit" class="submit-btn" id="requestSubmitBtn">ابعت طلب المنتج</button>
+      </form>
+    </div>
+    <div id="requestSuccess" class="order-success hidden">
+      <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <p>استلمنا طلبك. بنراجع كل الطلبات، والمنتجات اللي بتعدي معايير الجودة والسعر عندنا بنضيفها للمتجر — ولو سبت رقمك هنبلّغك أول ما المنتج يتوفر.</p>
+      <button type="button" id="requestSuccessClose">تمام</button>
     </div>
   </div>
 </div>
@@ -1352,7 +1393,7 @@ function render(){
   var grid = document.getElementById("grid");
   grid.innerHTML = list.length
     ? list.map(function(p){ return cardHTML(p, PRODUCTS.indexOf(p)); }).join("")
-    : '<div class="empty-msg">مفيش منتجات مطابقة — جرّب كلمة بحث تانية أو قسم تاني.</div>';
+    : '<div class="empty-msg">مفيش منتجات مطابقة — جرّب كلمة بحث تانية أو قسم تاني.<br/><button type="button" class="merchant-open-btn" data-open-request>اطلب المنتج ده</button></div>';
   document.querySelectorAll("#catChips button").forEach(function(b){
     b.classList.toggle("active", b.getAttribute("data-cat")===activeCat);
   });
@@ -1682,6 +1723,80 @@ merchantForm.addEventListener("submit", function(e){
     mBtn.disabled = false;
     mBtn.textContent = "سجّل في قائمة الانتظار";
     mFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
+  });
+});
+
+/* ===== نموذج اطلب منتج (المتجر بيكبر بطلباتكم) ===== */
+var requestModal = document.getElementById("requestModal");
+var requestForm = document.getElementById("requestForm");
+
+function openRequest(){
+  document.getElementById("requestFormWrap").classList.remove("hidden");
+  document.getElementById("requestSuccess").classList.add("hidden");
+  document.getElementById("requestError").classList.remove("show");
+  requestForm.reset();
+  requestModal.classList.remove("hidden");
+  document.body.classList.add("no-scroll");
+  document.getElementById("rProductName").focus();
+}
+function closeRequest(){
+  requestModal.classList.add("hidden");
+  document.body.classList.remove("no-scroll");
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-open-request]");
+  if (b) openRequest();
+});
+document.getElementById("requestClose").addEventListener("click", closeRequest);
+document.getElementById("requestSuccessClose").addEventListener("click", closeRequest);
+requestModal.addEventListener("click", function(e){ if (e.target === requestModal) closeRequest(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !requestModal.classList.contains("hidden")) closeRequest(); });
+
+requestForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  var productName = document.getElementById("rProductName").value.trim();
+  var details = document.getElementById("rDetails").value.trim();
+  var rPhone = document.getElementById("rqPhone").value.trim();
+  var rErr = document.getElementById("requestError");
+  function rFail(msg){
+    rErr.textContent = msg;
+    rErr.classList.add("show");
+  }
+  if (productName.length < 2) { rFail("من فضلك اكتب اسم المنتج اللي بتدور عليه."); document.getElementById("rProductName").focus(); return; }
+  if (rPhone && !/^01[0-9]{9}$/.test(rPhone.replace(/[\s-]/g,""))) { rFail("من فضلك اكتب رقم موبايل صحيح يبدأ بـ 01 ومن 11 رقم — أو سيبه فاضي."); document.getElementById("rqPhone").focus(); return; }
+
+  var rBtn = document.getElementById("requestSubmitBtn");
+  rBtn.disabled = true;
+  rBtn.textContent = "جارٍ إرسال طلبك…";
+  rErr.classList.remove("show");
+
+  var rPayload = {
+    "access_key": ORDER_ACCESS_KEY,
+    "subject": "طلب منتج جديد — نوفامارت",
+    "from_name": "نوفامارت",
+    "نوع الطلب": "طلب منتج جديد",
+    "اسم المنتج": productName
+  };
+  if (details) rPayload["تفاصيل إضافية"] = details;
+  if (rPhone) rPayload["رقم الموبايل"] = rPhone;
+
+  fetch(ORDER_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(rPayload)
+  }).then(function(res){
+    if (!res.ok) throw new Error("send failed");
+    return res.json();
+  }).then(function(data){
+    if (!data || data.success !== true) throw new Error("send failed");
+    document.getElementById("requestFormWrap").classList.add("hidden");
+    document.getElementById("requestSuccess").classList.remove("hidden");
+    rBtn.disabled = false;
+    rBtn.textContent = "ابعت طلب المنتج";
+  }).catch(function(){
+    rBtn.disabled = false;
+    rBtn.textContent = "ابعت طلب المنتج";
+    rFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
   });
 });
 
