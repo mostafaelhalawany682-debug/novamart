@@ -367,6 +367,56 @@
   .faq-a{padding:0 14px 14px;color:var(--ink);font-size:.92rem;line-height:1.9}
   .faq-a p{margin:0}
 
+  /* اسألنا — محادثة دعم مقيدة بالردود المعتمدة (مُعطّلة بعلم SUPPORT_CHAT_LIVE حتى التفعيل) */
+  .support-chat{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+  .support-chat-open{border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font-weight:900;border-radius:var(--r-btn);padding:var(--btn-pad);cursor:pointer;font-size:.92rem;min-height:var(--btn-h)}
+  .support-chat-open:hover{background:var(--navy);color:var(--card)}
+  .support-chat-panel{margin-top:12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);padding:14px}
+  .support-chat-note{margin:0;color:var(--ink);font-size:.92rem;line-height:1.9}
+  .support-msgs{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;margin-bottom:10px}
+  .support-msg{max-width:88%;padding:9px 12px;border-radius:var(--r-btn);font-size:.92rem;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+  .support-msg.user{align-self:flex-start;background:var(--navy);color:var(--card)}
+  .support-msg.bot{align-self:flex-end;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+  .support-form{display:flex;gap:8px}
+  .support-form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:var(--r-btn);padding:10px 12px;background:var(--card);color:var(--ink)}
+  .support-form input:focus{outline:none;border-color:var(--gold-dark)}
+  .support-form button{border:0;border-radius:var(--r-btn);background:var(--gold);color:var(--on-gold);font-weight:900;padding:var(--btn-pad);cursor:pointer;min-height:var(--btn-h)}
+  .support-form button:hover{background:var(--gold-dark)}
+  .support-form button:disabled{opacity:.6;cursor:wait}
+
+  /* ===== صفحة طلبك + تبويب الدعم (نموذج التأكيد داخل التطبيق) ===== */
+  .track-cta{display:inline-block;background:var(--gold);color:var(--on-gold);font-weight:900;text-decoration:none;border-radius:var(--r-btn);padding:var(--btn-pad);min-height:var(--btn-h);line-height:1.4;margin:0 0 16px}
+  .track-cta:hover{background:var(--gold-dark)}
+  .support-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px;align-items:center}
+  .support-link-btn{display:inline-block;border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font-weight:900;border-radius:var(--r-btn);padding:var(--btn-pad);min-height:var(--btn-h);text-decoration:none;font-size:.92rem;line-height:1.5}
+  .support-link-btn:hover{background:var(--navy);color:var(--card)}
+  .myorder-sub{color:var(--ink);font-size:.98rem;line-height:1.9;margin:0 0 14px}
+  .myorder-form{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;margin:0 0 14px}
+  .myorder-error{background:#fdecec;border:1px solid #f3b8b8;color:#8c1d1d;border-radius:var(--r-btn);padding:11px 13px;font-size:.92rem;font-weight:700;line-height:1.8;margin:0 0 14px}
+  .myorder-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 14px}
+  .myorder-card .order-num{margin-bottom:8px}
+  .mo-summary{margin:0 0 4px;font-size:.95rem;line-height:1.8;color:var(--ink)}
+  .mo-total{margin:0 0 12px;font-size:.95rem;font-weight:900;color:var(--navy)}
+  .mo-updated{margin:0 0 12px;font-size:.82rem;color:var(--on-navy-dim);font-weight:700}
+  .mo-timeline{list-style:none;margin:0 0 6px;padding:0}
+  .mo-timeline li{position:relative;padding:0 26px 14px 0;font-size:.95rem;font-weight:700;color:#9aa3ad;line-height:1.6}
+  .mo-timeline li::before{content:"";position:absolute;right:4px;top:5px;width:11px;height:11px;border-radius:50%;background:#cfd6dd;border:2px solid var(--card)}
+  .mo-timeline li::after{content:"";position:absolute;right:9px;top:20px;bottom:-2px;width:2px;background:#e2e7ec}
+  .mo-timeline li:last-child::after{display:none}
+  .mo-timeline li.done{color:var(--navy)}
+  .mo-timeline li.done::before{background:var(--green)}
+  .mo-timeline li.current{color:var(--navy);font-weight:900}
+  .mo-timeline li.current::before{background:var(--gold);box-shadow:0 0 0 4px var(--gold-tint)}
+  .mo-cancelled{background:#fdecec;border:1px solid #f3b8b8;color:#8c1d1d;border-radius:var(--r-btn);padding:11px 13px;font-weight:800;font-size:.95rem;margin-top:8px}
+  .mo-confirm{border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+  .mo-policy{font-size:.9rem;line-height:1.9;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-btn);padding:11px 13px;margin:0 0 12px}
+  .mo-confirm-btn{display:block;width:100%;border:0;border-radius:var(--r-btn);background:var(--gold);color:var(--on-gold);font-weight:900;font-size:1.05rem;padding:var(--btn-pad);min-height:var(--btn-h);cursor:pointer;margin:0 0 10px}
+  .mo-confirm-btn:hover{background:var(--gold-dark)}
+  .mo-cancel-btn{display:block;width:100%;border:1.5px solid #c0392b;background:var(--card);color:#c0392b;font-weight:900;border-radius:var(--r-btn);padding:var(--btn-pad);min-height:var(--btn-h);cursor:pointer}
+  .mo-confirm-btn:disabled,.mo-cancel-btn:disabled{opacity:.6;cursor:wait}
+  .mo-action-note{margin:12px 0 0;font-size:.92rem;font-weight:800;color:var(--green-dark);line-height:1.8}
+  @media (max-width:900px){ .appbar a{font-size:.64rem;padding:8px 1px 7px} }
+
   /* ===== سلة التسوق ===== */
   .cart-btn{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--on-gold);border:0;border-radius:var(--r-pill);font-weight:900;padding:8px 18px;cursor:pointer;min-height:2.6rem;font-size:.95rem;position:relative}
   .cart-btn:hover{background:var(--gold-dark)}
@@ -503,8 +553,8 @@
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h3>مكالمة تأكيد من قسم التأكيدات</h3>
-        <p>قسم التأكيدات هيكلّمك على رقم موبايلك في مكالمة قصيرة لتأكيد طلبك والعنوان وميعاد الاستلام والإجمالي — وطلبك مش بيتحرك غير بعد تأكيدك في المكالمة دي.</p>
+        <h3>أكّد طلبك من صفحة طلبك</h3>
+        <p>ادخل «صفحة طلبك» هنا في المتجر برقم طلبك ورقم موبايلك ودوس «تأكيد الطلب» — وطلبك مش بيتحرك للشحن غير بعد تأكيدك من الصفحة. قسم التأكيدات ممكن يكلّمك بعدها في مكالمة قصيرة للتحقق من العنوان وميعاد الاستلام والإجمالي.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
@@ -523,7 +573,7 @@
       <div class="ship-time"><b>الإسكندرية والدلتا ومدن القناة</b><br/>الشحن 80 ج.م — التوصيل عادةً خلال 3–5 أيام عمل</div>
       <div class="ship-time"><b>الصعيد وباقي المحافظات</b><br/>الشحن 100 ج.م — التوصيل عادةً خلال 4–7 أيام عمل</div>
     </div>
-    <p class="ship-note">مدة التوصيل المتوقعة بتتحسب من بعد تأكيد الطلب معاك بالتليفون، والشحن بيظهر لك بند لوحده في ملخص الطلب قبل ما تأكّد — مفيش أي مبلغ إضافي عند الاستلام.</p>
+    <p class="ship-note">مدة التوصيل المتوقعة بتتحسب من بعد تأكيدك طلبك من «صفحة طلبك»، والشحن بيظهر لك بند لوحده في ملخص الطلب قبل ما تأكّد — مفيش أي مبلغ إضافي عند الاستلام.</p>
   </section>
 
   <section class="block why-app" id="whyApp">
@@ -548,7 +598,7 @@
 
   <section class="block confirm-call" id="confirm-call">
     <h2>مكالمة التأكيد — من قسم التأكيدات</h2>
-    <p class="cc-lead">بعد ما تطلب من نوفامارت، <b>قسم التأكيدات هيكلّمك في مكالمة قصيرة</b> لتأكيد طلبك والعنوان وميعاد الاستلام والإجمالي — وبعدها بيبدأ تجهيز طلبك على طول.</p>
+    <p class="cc-lead">أول خطوة بعد الطلب هي تأكيدك طلبك بنفسك من «صفحة طلبك» هنا في المتجر. وبعد تأكيدك، <b>قسم التأكيدات هيكلّمك في مكالمة قصيرة</b> للتحقق من بياناتك والعنوان وميعاد الاستلام والإجمالي — وبعدها بيبدأ تجهيز طلبك على طول.</p>
     <div class="cc-grid">
       <div class="cc-item">
         <div class="cc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg></div>
@@ -566,7 +616,7 @@
         <p>طلبك بيجهّز ويتشحن، ومندوب شركة الشحن بيسلّمك الطلب لحد باب البيت. وغالبًا هيكلمك يوم التسليم عشان يوصل للعنوان — وطلبك مسؤولية نوفامارت من أوله لآخره.</p>
       </div>
     </div>
-    <p class="cc-note">لو مردّتش على مكالمة التأكيد: <b>طلبك مش بيتحرك للشحن من غير تأكيدك</b> — رد على المكالمة لما توصلك أو ارجع لنا على واتساب عشان نكمّل تأكيد طلبك. ولو أي حد كلّمك طالب دفع مقدم أو سعر مختلف عن إجمالي طلبك، ده مش من قسم التأكيدات ولا من نوفامارت — متدفعش، وارجع لرقم طلبك اللي وصلك هنا.</p>
+    <p class="cc-note">لو ما أكّدتش طلبك من «صفحة طلبك» أو مردّتش على مكالمة التأكيد: <b>طلبك مش بيتحرك للشحن من غير تأكيدك</b> — أكّد طلبك من «صفحة طلبك» هنا في المتجر برقم طلبك ورقم موبايلك، ورد على مكالمة التحقق لما توصلك. ولو أي حد كلّمك طالب دفع مقدم أو سعر مختلف عن إجمالي طلبك، ده مش من قسم التأكيدات ولا من نوفامارت — متدفعش، وارجع لرقم طلبك اللي وصلك هنا.</p>
   </section>
 
   <section class="block merchant-band" id="merchant">
@@ -596,11 +646,44 @@
     </div>
   </section>
 
+  <section class="block myorder" id="myorder">
+    <div class="sec-head">
+      <h2>صفحة طلبك</h2>
+    </div>
+    <p class="myorder-sub">أكّد طلبك وتابع حالته من هنا — برقم الطلب ورقم الموبايل اللي طلبت بيه، من غير حساب ولا كلمة سر. طلبك مش بيتحرك للشحن غير بعد ما تأكّده من الصفحة دي.</p>
+    <form class="myorder-form" id="orderLookupForm">
+      <div class="field">
+        <label for="moNum">رقم الطلب</label>
+        <input type="text" id="moNum" maxlength="16" placeholder="مثال: NM-XXXXXX" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="moPhone">رقم الموبايل</label>
+        <input type="tel" id="moPhone" maxlength="13" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right" inputmode="numeric" autocomplete="tel" />
+      </div>
+      <button type="submit" class="submit-btn" id="moLookupBtn">اعرض حالة طلبي</button>
+    </form>
+    <div class="myorder-error hidden" id="moError">مش لاقيين طلب بالبيانات دي — اتأكد من رقم الطلب ورقم الموبايل اللي طلبت بيه وحاول مرة تانية.</div>
+    <div class="myorder-card hidden" id="moCard">
+      <div class="order-num">رقم الطلب: <span id="moOrderNum"></span></div>
+      <p class="mo-summary" id="moSummary"></p>
+      <p class="mo-total hidden" id="moTotal"></p>
+      <p class="mo-updated hidden" id="moUpdated"></p>
+      <ol class="mo-timeline" id="moTimeline"></ol>
+      <div class="mo-cancelled hidden" id="moCancelled">تم إلغاء هذا الطلب — لو الإلغاء ده مش منك، كلّمنا من تبويب «الدعم» هنا في المتجر.</div>
+      <div class="mo-confirm hidden" id="moConfirm">
+        <p class="mo-policy">قبل ما تأكّد: في حالة رفض الاستلام عند الوصول دون سبب — بما فيها إن المنتج سليم بس مش عاجبك — تُحتسب رسوم إرجاع قدرها 5 جنيهات على العميل. أما الرفض بسبب عيب مصنعي أو تلف فلا يتحمّل العميل عنه أي شحن، وحق الاستبدال قائم كما هو.</p>
+        <button type="button" class="mo-confirm-btn" id="moConfirmBtn">تأكيد الطلب</button>
+        <button type="button" class="mo-cancel-btn" id="moCancelBtn">إلغاء الطلب</button>
+        <p class="mo-action-note hidden" id="moActionNote"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="block askus" id="askus">
     <div class="sec-head">
       <h2>اسألنا</h2>
     </div>
-    <p class="askus-sub">إجابات فورية على أكتر أسئلة بتتكرر — ولو احتجت حاجة تانية، رد على رسالة التأكيد اللي هتوصلك على واتساب وهنرد عليك</p>
+    <p class="askus-sub">إجابات فورية على أكتر أسئلة بتتكرر — ولو احتجت حاجة تانية اسألنا في محادثة الدعم اللي تحت، وحالة أي طلب وتأكيده من «صفحة طلبك»</p>
     <div class="faq-list">
       <details class="faq-item">
         <summary class="faq-q">إزاي أطلب؟</summary>
@@ -615,12 +698,12 @@
         <div class="faq-a"><p>الشحن حسب منطقتك وبيظهر لك داخل إجمالي الطلب قبل ما تبعته: القاهرة الكبرى 60 جنيه، إسكندرية والدلتا والقناة 80 جنيه، الصعيد وباقي المحافظات 100 جنيه. مفيش أي رسوم تانية فوق الإجمالي اللي شفته.</p></div>
       </details>
       <details class="faq-item">
-        <summary class="faq-q">مين هيكلمني بعد ما أطلب؟</summary>
-        <div class="faq-a"><p>هنبعت لك رسالة تأكيد على واتساب من نوفامارت، وبعدها هتوصلك مكالمة من قسم التأكيدات لتأكيد بياناتك والمنتج. بيبدأ تجهيز طلبك للشحن بعد التأكيد.</p></div>
+        <summary class="faq-q">هيحصل إيه بعد ما أطلب؟</summary>
+        <div class="faq-a"><p>أول خطوة عليك: أكّد طلبك من «صفحة طلبك» هنا في المتجر برقم طلبك ورقم موبايلك — طلبك مش بيتحرك للشحن غير بعد تأكيدك من الصفحة. وبعد تأكيدك، قسم التأكيدات ممكن يكلّمك في مكالمة قصيرة للتحقق من بياناتك والمنتج، وبيبدأ تجهيز طلبك للشحن بعد التأكيد.</p></div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">أتابع طلبي ازاي؟</summary>
-        <div class="faq-a"><p>هنبعت لك تحديثات طلبك على واتساب على نفس الرقم اللي طلبت بيه. ولو احتجت أي حاجة في أي وقت، رد على رسالة التأكيد وهنرد عليك.</p></div>
+        <div class="faq-a"><p>من «صفحة طلبك» هنا في المتجر: اكتب رقم طلبك ورقم موبايلك وهتشوف حالة طلبك مرحلة مرحلة لحد التسليم. ولو مثبّت تطبيق نوفامارت، تحديثات حالة طلبك هتوصلك في إشعارات التطبيق.</p></div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">لو المنتج وصل فيه عيب أو تلف أعمل ايه؟</summary>
@@ -643,6 +726,24 @@
         <div class="faq-a"><p>من زرار «ثبّت التطبيق» اللي في الصفحة — هيظهر لك تطبيق نوفامارت على شاشة موبايلك الرئيسية وتفتحه ملء الشاشة من غير متصفح.</p></div>
       </details>
     </div>
+    <div class="support-chat">
+      <button type="button" class="support-chat-open" id="supportChatOpen">عندك سؤال تاني؟ اسألنا هنا</button>
+      <div class="support-chat-panel hidden" id="supportChatPanel">
+        <p class="support-chat-note" id="supportChatOff">المحادثة المباشرة لسه بتتجهز — لحد ما تشتغل، هتلاقي إجابات أكتر الأسئلة في «اسألنا» اللي فوق، وحالة طلبك وتأكيده من «صفحة طلبك» في أي وقت. أوقات عمل فريق الدعم: ٩ صباحًا – ١١ مساءً.</p>
+        <div id="supportChatOn" class="hidden">
+          <div class="support-msgs" id="supportMsgs" aria-live="polite"></div>
+          <form class="support-form" id="supportForm">
+            <input type="text" id="supportInput" maxlength="500" placeholder="اكتب سؤالك…" aria-label="اكتب سؤالك" autocomplete="off" />
+            <button type="submit" id="supportSend">ابعت</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="support-links">
+      <button type="button" class="replace-open-btn" data-open-replace>طلب استبدال عيب مصنعي</button>
+      <a class="support-link-btn" href="#request-product">اطلب منتج — المتجر بيكبر بطلباتكم</a>
+      <a class="support-link-btn" href="#myorder">صفحة طلبك — التأكيد والمتابعة</a>
+    </div>
   </section>
 
   <section class="block merchant-band" id="request-product">
@@ -659,6 +760,8 @@
   <a href="#heroes" data-nav="heroes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26L21.5 9.3l-4.75 4.4 1.2 6.55L12 17l-5.95 3.25 1.2-6.55L2.5 9.3l6.6-1.04z"/></svg>مختارات نوفامارت</a>
   <a href="#shop" data-nav="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.16 14h9.69c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.3 5H5.21l-.94-2H1v2h2l3.6 7.59L5.24 17A2 2 0 0 0 7 20h12v-2H7.42a.25.25 0 0 1-.22-.37z"/></svg>المتجر</a>
   <a href="#how" data-nav="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a1 1 0 0 0-1 1v11h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-3-4zM7 18.5A1.5 1.5 0 1 1 8.5 17 1.5 1.5 0 0 1 7 18.5zm10 0A1.5 1.5 0 1 1 18.5 17 1.5 1.5 0 0 1 17 18.5zM17 12V9.5h2.5l2 2.5z"/></svg>إزاي بنشتغل</a>
+  <a href="#myorder" data-nav="myorder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>طلبك</a>
+  <a href="#askus" data-nav="askus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>الدعم</a>
 </nav>
 
 <footer>
@@ -673,10 +776,11 @@
         <ul>
           <li>طلبك عند نوفامارت — من الطلب لحد الاستلام</li>
           <li><a href="#askus">اسألنا — إجابات فورية على أسئلتك</a></li>
+          <li><a href="#myorder">صفحة طلبك — أكّد طلبك وتابع حالته</a></li>
           <li><a href="#request-product">اطلب منتج</a></li>
           <li><button type="button" class="foot-link-btn" data-open-replace>طلب استبدال عيب مصنعي — قدّمه من هنا برقم طلبك</button></li>
           <li><button type="button" class="foot-link-btn" data-open-merchant>بيع مع نوفامارت</button></li>
-          <li>مكالمة تأكيد من قسم التأكيدات قبل الشحن</li>
+          <li>تأكيد طلبك من «صفحة طلبك» + مكالمة تحقق من قسم التأكيدات</li>
           <li>الدفع عند الاستلام — ادفع لما طلبك يوصلك</li>
           <li>توصيل لحد باب البيت في كل المحافظات</li>
         </ul>
@@ -746,7 +850,7 @@
         <div class="basket-tip" id="basketTip"></div>
         <div class="confirm-badge">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>
-          <p><b>بعد ما تدوس تأكيد:</b> قسم التأكيدات هيكلّمك في مكالمة قصيرة على الرقم ده قبل الشحن لتأكيد طلبك والعنوان وميعاد الاستلام — خلي موبايلك جاهز للرد.</p>
+          <p><b>بعد ما تبعت طلبك:</b> ادخل «صفحة طلبك» هنا في المتجر ودوس «تأكيد الطلب» — طلبك مش بيتحرك للشحن غير بعد تأكيدك من الصفحة. وقسم التأكيدات ممكن يكلّمك بعدها في مكالمة قصيرة للتحقق من بياناتك.</p>
         </div>
         <p class="cod-note">الدفع نقدًا عند استلام طلبك — من غير أي دفع مقدم، والإجمالي اللي فوق هو كل اللي هتدفعه.</p>
         <div class="policy-line">
@@ -759,17 +863,18 @@
     <div id="orderSuccess" class="order-success hidden">
       <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
       <div class="order-num">رقم طلبك: <span id="successOrderNum"></span></div>
-      <p>تم استلام طلبك بنجاح عند <b>نوفامارت</b>.<br/>هنبعت لك رسالة تأكيد على واتساب الأول — وبعدها الخطوة الجاية هي <b>مكالمة التأكيد من قسم التأكيدات</b> على رقم موبايلك — خليك جاهز للرد، لأن الطلب مش بيتحرك غير بعد تأكيدك في المكالمة دي.<br/><span id="successDelivery"></span></p>
+      <p>تم استلام طلبك بنجاح عند <b>نوفامارت</b>.<br/>الخطوة الجاية: <b>أكّد طلبك من «صفحة طلبك»</b> — دوس الزرار اللي تحت وادخل على صفحة طلبك ودوس «تأكيد الطلب»، لأن طلبك مش بيتحرك للشحن غير بعد تأكيدك من الصفحة. وبعد التأكيد، قسم التأكيدات ممكن يكلّمك في مكالمة قصيرة للتحقق من بياناتك.<br/><span id="successDelivery"></span></p>
+      <a class="track-cta" href="#myorder" data-track-order>تابع وأكّد طلبك من هنا</a>
       <div class="success-steps">
         <h3>هيحصل إيه بعد كده؟</h3>
         <ol>
-          <li><b>مكالمة تأكيد من قسم التأكيدات</b> — هتراجع معاك المنتج والعنوان وميعاد الاستلام والإجمالي النهائي.</li>
+          <li><b>تأكيدك من صفحة طلبك</b> — دوس «تأكيد الطلب» في صفحة طلبك، وقسم التأكيدات ممكن يكلّمك بعدها للتحقق من المنتج والعنوان وميعاد الاستلام والإجمالي النهائي.</li>
           <li><b>التجهيز والشحن</b> — طلبك بيبدأ تجهيزه بعد تأكيدك على طول.</li>
           <li><b>التسليم والدفع</b> — مندوب شركة الشحن يوصّلك لحد الباب، وتدفع الإجمالي المتفق عليه بس.</li>
         </ol>
       </div>
       <div class="success-install" data-install-block>
-        <p class="si-text">ثبّت تطبيق نوفامارت: تلاقي أحدث العروض أول ما تفتح التطبيق — ومتابعة طلبك وتأكيده بيتموا معاك خطوة بخطوة على واتساب.</p>
+        <p class="si-text">ثبّت تطبيق نوفامارت: تلاقي أحدث العروض أول ما تفتح التطبيق — وأكّد طلبك وتابع حالته من «صفحة طلبك»، وتحديثات طلبك هتوصلك في إشعارات التطبيق.</p>
         <button type="button" class="si-btn" data-install-trigger>ثبّت التطبيق</button>
         <div class="si-steps hidden" data-install-steps></div>
       </div>
@@ -811,7 +916,7 @@
       <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
       <p>تم استلام طلب الاستبدال بنجاح عند <b>نوفامارت</b>.<br/>فريق نوفامارت هيراجع الطلب ويكلّمك على رقم موبايلك لترتيب الاستبدال — خلي موبايلك جاهز للرد.</p>
       <div class="success-install" data-install-block>
-        <p class="si-text">ثبّت تطبيق نوفامارت: تلاقي أحدث العروض أول ما تفتح التطبيق — ومتابعة طلبك وتأكيده بيتموا معاك خطوة بخطوة على واتساب.</p>
+        <p class="si-text">ثبّت تطبيق نوفامارت: تلاقي أحدث العروض أول ما تفتح التطبيق — وأكّد طلبك وتابع حالته من «صفحة طلبك»، وتحديثات طلبك هتوصلك في إشعارات التطبيق.</p>
         <button type="button" class="si-btn" data-install-trigger>ثبّت التطبيق</button>
         <div class="si-steps hidden" data-install-steps></div>
       </div>
@@ -838,7 +943,7 @@
           <input type="text" id="mOwnerName" name="owner_name" required maxlength="90" placeholder="اسم الشخص المسؤول عن التعامل" />
         </div>
         <div class="field">
-          <label for="mPhone">رقم الموبايل / واتساب</label>
+          <label for="mPhone">رقم الموبايل</label>
           <input type="tel" id="mPhone" name="phone" autocomplete="tel" inputmode="numeric" dir="ltr" style="text-align:right" required placeholder="01xxxxxxxxx" />
         </div>
         <div class="field">
@@ -967,7 +1072,7 @@
           <div class="order-total"><span>الإجمالي عند الاستلام</span><span class="t-val" id="cartSumTotal"></span></div>
           <div class="confirm-badge">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>
-            <p><b>بعد ما تدوس تأكيد:</b> قسم التأكيدات هيكلّمك في مكالمة قصيرة على الرقم ده قبل الشحن لتأكيد طلبك والعنوان وميعاد الاستلام — خلي موبايلك جاهز للرد.</p>
+            <p><b>بعد ما تبعت طلبك:</b> ادخل «صفحة طلبك» هنا في المتجر ودوس «تأكيد الطلب» — طلبك مش بيتحرك للشحن غير بعد تأكيدك من الصفحة. وقسم التأكيدات ممكن يكلّمك بعدها في مكالمة قصيرة للتحقق من بياناتك.</p>
           </div>
           <p class="cod-note">الدفع نقدًا عند استلام طلبك — من غير أي دفع مقدم، والإجمالي اللي فوق هو كل اللي هتدفعه.</p>
           <div class="policy-line">
@@ -981,17 +1086,18 @@
     <div id="cartSuccess" class="order-success hidden">
       <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
       <div class="order-num">رقم طلبك: <span id="cartSuccessOrderNum"></span></div>
-      <p>تم استلام طلبك بنجاح عند <b>نوفامارت</b>.<br/>هنبعت لك رسالة تأكيد على واتساب الأول — وبعدها الخطوة الجاية هي <b>مكالمة التأكيد من قسم التأكيدات</b> على رقم موبايلك — خليك جاهز للرد، لأن الطلب مش بيتحرك غير بعد تأكيدك في المكالمة دي.<br/><span id="cartSuccessDelivery"></span></p>
+      <p>تم استلام طلبك بنجاح عند <b>نوفامارت</b>.<br/>الخطوة الجاية: <b>أكّد طلبك من «صفحة طلبك»</b> — دوس الزرار اللي تحت وادخل على صفحة طلبك ودوس «تأكيد الطلب»، لأن طلبك مش بيتحرك للشحن غير بعد تأكيدك من الصفحة. وبعد التأكيد، قسم التأكيدات ممكن يكلّمك في مكالمة قصيرة للتحقق من بياناتك.<br/><span id="cartSuccessDelivery"></span></p>
+      <a class="track-cta" href="#myorder" data-track-order>تابع وأكّد طلبك من هنا</a>
       <div class="success-steps">
         <h3>هيحصل إيه بعد كده؟</h3>
         <ol>
-          <li><b>مكالمة تأكيد من قسم التأكيدات</b> — هتراجع معاك المنتجات والعنوان وميعاد الاستلام والإجمالي النهائي.</li>
+          <li><b>تأكيدك من صفحة طلبك</b> — دوس «تأكيد الطلب» في صفحة طلبك، وقسم التأكيدات ممكن يكلّمك بعدها للتحقق من المنتجات والعنوان وميعاد الاستلام والإجمالي النهائي.</li>
           <li><b>التجهيز والشحن</b> — طلبك بيبدأ تجهيزه بعد تأكيدك على طول.</li>
           <li><b>التسليم والدفع</b> — مندوب شركة الشحن يوصّلك لحد الباب، وتدفع الإجمالي المتفق عليه بس.</li>
         </ol>
       </div>
       <div class="success-install" data-install-block>
-        <p class="si-text">ثبّت تطبيق نوفامارت: تلاقي أحدث العروض أول ما تفتح التطبيق — ومتابعة طلبك وتأكيده بيتموا معاك خطوة بخطوة على واتساب.</p>
+        <p class="si-text">ثبّت تطبيق نوفامارت: تلاقي أحدث العروض أول ما تفتح التطبيق — وأكّد طلبك وتابع حالته من «صفحة طلبك»، وتحديثات طلبك هتوصلك في إشعارات التطبيق.</p>
         <button type="button" class="si-btn" data-install-trigger>ثبّت التطبيق</button>
         <div class="si-steps hidden" data-install-steps></div>
       </div>
@@ -1516,9 +1622,9 @@ form.addEventListener("submit", function(e){
     "الشحن": fmt(zone.fee) + " (" + zone.name + ")",
     "الإجمالي عند الاستلام": fmt(grandTotal),
     "مدة التوصيل المتوقعة": zone.days + " بعد تأكيد الطلب",
-    "خطوة التأكيد": "مكالمة تأكيد من قسم التأكيدات قبل الشحن",
+    "خطوة التأكيد": "تأكيد العميل من صفحة طلبك داخل المتجر",
     "تعريف المتصل": "يعرّف نفسه بقسم التأكيدات ويذكر رقم الطلب وتفاصيله",
-    "تنبيه التأكيد": "لا يتحرك الطلب قبل تأكيد العميل في المكالمة",
+    "تنبيه التأكيد": "لا يدخل الطلب إلى تاجر ولا يتحرك للشحن قبل تأكيد العميل من صفحة الطلب",
     "اسم العميل": name,
     "رقم الموبايل": phone,
     "المحافظة": gov,
@@ -1541,6 +1647,7 @@ form.addEventListener("submit", function(e){
   }).then(function(data){
     if (!data || data.success !== true) throw new Error("send failed");
     document.getElementById("successOrderNum").textContent = orderNum;
+    window.__lastOrder = { num: orderNum, phone: phone };
     document.getElementById("successDelivery").textContent = "التوصيل المتوقع لمحافظتك (" + gov + "): " + zone.days + " بعد التأكيد.";
     document.getElementById("orderFormWrap").classList.add("hidden");
     document.getElementById("orderSuccess").classList.remove("hidden");
@@ -1695,7 +1802,7 @@ merchantForm.addEventListener("submit", function(e){
     "نوع الطلب": "تسجيل تاجر — قائمة انتظار",
     "اسم النشاط التجاري": bizName,
     "اسم المسؤول": ownerName,
-    "رقم الموبايل / واتساب": mPhone,
+    "رقم الموبايل": mPhone,
     "المدينة / المحافظة": mCity,
     "نوع المنتجات": productType,
     "شحن مباشر للعميل": shipDirect,
@@ -1908,9 +2015,9 @@ function buildCartPayload(lines, cust, orderNum){
   payload["الشحن"] = fmt(zone.fee) + " (" + zone.name + ")";
   payload["الإجمالي النهائي"] = fmt(subtotal + zone.fee);
   payload["مدة التوصيل المتوقعة"] = zone.days + " بعد تأكيد الطلب";
-  payload["خطوة التأكيد"] = "مكالمة تأكيد من قسم التأكيدات قبل الشحن";
+  payload["خطوة التأكيد"] = "تأكيد العميل من صفحة طلبك داخل المتجر";
   payload["تعريف المتصل"] = "يعرّف نفسه بقسم التأكيدات ويذكر رقم الطلب وتفاصيله";
-  payload["تنبيه التأكيد"] = "لا يتحرك الطلب قبل تأكيد العميل في المكالمة";
+  payload["تنبيه التأكيد"] = "لا يدخل الطلب إلى تاجر ولا يتحرك للشحن قبل تأكيد العميل من صفحة الطلب";
   payload["اسم العميل"] = cust.name;
   payload["رقم الموبايل"] = cust.phone;
   payload["المحافظة"] = cust.gov;
@@ -2101,6 +2208,7 @@ cartForm.addEventListener("submit", function(e){
   }).then(function(data){
     if (!data || data.success !== true) throw new Error("send failed");
     document.getElementById("cartSuccessOrderNum").textContent = orderNum;
+    window.__lastOrder = { num: orderNum, phone: phone };
     document.getElementById("cartSuccessDelivery").textContent = "التوصيل المتوقع لمحافظتك (" + gov + "): " + zone.days + " بعد التأكيد.";
     document.getElementById("cartFormWrap").classList.add("hidden");
     document.getElementById("cartSuccess").classList.remove("hidden");
@@ -2276,7 +2384,7 @@ cartForm.addEventListener("submit", function(e){
       a.classList.add("active");
     });
   });
-  var spySections = ["deals", "heroes", "shop", "how"];
+  var spySections = ["deals", "heroes", "shop", "how", "myorder", "askus"];
   function onScroll(){
     var current = "top";
     spySections.forEach(function(id){
@@ -2309,6 +2417,215 @@ cartForm.addEventListener("submit", function(e){
       });
     }
   } catch (e) {}
+})();
+</script>
+
+<script>
+/* محادثة دعم «اسألنا» — الردود مقيدة بملف الردود المعتمدة فقط (يفرضه الخادم).
+   SUPPORT_CHAT_LIVE=false: اللوحة تعرض التوجيه الثابت فقط — بلا محادثة وهمية.
+   التفعيل: ضبط GEMINI_API_KEY على Vercel + قلب العلم إلى true بعد اجتياز اختبارات الفخ. */
+(function(){
+  "use strict";
+  var SUPPORT_CHAT_LIVE = false;
+  var HANDOFF = "دي محتاجة حد من فريق نوفامارت يرد عليك بنفسه — سيب سؤالك ورقمك وهنرجع لك في أوقات العمل (٩ صباحًا – ١١ مساءً).";
+  var openBtn = document.getElementById("supportChatOpen");
+  var panel = document.getElementById("supportChatPanel");
+  if (!openBtn || !panel) return;
+  openBtn.addEventListener("click", function(){
+    panel.classList.toggle("hidden");
+  });
+  if (!SUPPORT_CHAT_LIVE) return;
+  var off = document.getElementById("supportChatOff");
+  var on = document.getElementById("supportChatOn");
+  var msgs = document.getElementById("supportMsgs");
+  var form = document.getElementById("supportForm");
+  var input = document.getElementById("supportInput");
+  var sendBtn = document.getElementById("supportSend");
+  if (!on || !msgs || !form || !input) return;
+  if (off) off.classList.add("hidden");
+  on.classList.remove("hidden");
+  var history = [];
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "support-msg " + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  addMsg("أهلًا بيك في نوفامارت 👋 اسألني عن الطلب أو الشحن أو الدفع أو الاستبدال وهجاوبك على طول.", "bot");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = (input.value || "").trim();
+    if (!text) return;
+    input.value = "";
+    addMsg(text, "user");
+    history.push({ role: "user", text: text });
+    var pending = addMsg("…", "bot");
+    if (sendBtn) sendBtn.disabled = true;
+    fetch("/api/support-chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, history: history.slice(0, -1) })
+    }).then(function(r){ return r.json(); }).then(function(data){
+      var reply = data && typeof data.reply === "string" && data.reply.trim() ? data.reply : HANDOFF;
+      pending.textContent = reply;
+      history.push({ role: "model", text: reply });
+      if (history.length > 20) history = history.slice(-20);
+    }).catch(function(){
+      pending.textContent = HANDOFF;
+      history.push({ role: "model", text: HANDOFF });
+    }).then(function(){
+      if (sendBtn) sendBtn.disabled = false;
+      msgs.scrollTop = msgs.scrollHeight;
+    });
+  });
+})();
+</script>
+
+<script>
+/* صفحة طلبك — تأكيد ومتابعة داخل المتجر (نموذج التأكيد داخل التطبيق، قرار المستخدم 2026-12-07).
+   الحالة تُقرأ من /api/order-status (statuses.json) بشرط تطابق رقم الطلب + رقم الموبايل كاملين.
+   التأكيد/الإلغاء يُرسَل كنموذج Web3Forms بموضوع «تأكيد طلب — نوفامارت» لصندوق التشغيل. */
+(function(){
+  "use strict";
+  var STAGES = ["تم الاستلام", "بانتظار التأكيد", "تم التأكيد", "بيجهز", "اتشحن", "في الطريق", "تم التسليم"];
+  var form = document.getElementById("orderLookupForm");
+  var numInput = document.getElementById("moNum");
+  var phoneInput = document.getElementById("moPhone");
+  var lookupBtn = document.getElementById("moLookupBtn");
+  var errBox = document.getElementById("moError");
+  var card = document.getElementById("moCard");
+  if (!form || !numInput || !phoneInput || !card) return;
+  var current = null; // {orderNum, phone, stage, cancelled}
+
+  function normPhone(p){
+    p = (p || "").replace(/[\s-]/g, "");
+    if (p.indexOf("+20") === 0) p = "0" + p.slice(3);
+    else if (p.indexOf("0020") === 0) p = "0" + p.slice(4);
+    else if (p.indexOf("20") === 0 && p.length === 12) p = "0" + p.slice(2);
+    return p;
+  }
+  function normNum(n){ return (n || "").trim().toUpperCase(); }
+
+  function showError(msg){
+    if (msg) errBox.textContent = msg;
+    errBox.classList.remove("hidden");
+    card.classList.add("hidden");
+  }
+  function hideError(){ errBox.classList.add("hidden"); }
+
+  function render(data){
+    current = data;
+    hideError();
+    document.getElementById("moOrderNum").textContent = data.orderNum;
+    var summary = document.getElementById("moSummary");
+    summary.textContent = data.summary || "";
+    summary.classList.toggle("hidden", !data.summary);
+    var total = document.getElementById("moTotal");
+    if (data.total) { total.textContent = "الإجمالي عند الاستلام: " + data.total; total.classList.remove("hidden"); }
+    else total.classList.add("hidden");
+    var upd = document.getElementById("moUpdated");
+    if (data.updated) { upd.textContent = "آخر تحديث للحالة: " + data.updated; upd.classList.remove("hidden"); }
+    else upd.classList.add("hidden");
+    var tl = document.getElementById("moTimeline");
+    tl.innerHTML = "";
+    STAGES.forEach(function(label, i){
+      var li = document.createElement("li");
+      li.textContent = label;
+      if (data.cancelled) li.className = i <= data.stage ? "done" : "";
+      else if (i < data.stage) li.className = "done";
+      else if (i === data.stage) li.className = "current";
+      tl.appendChild(li);
+    });
+    document.getElementById("moCancelled").classList.toggle("hidden", !data.cancelled);
+    var confirmBox = document.getElementById("moConfirm");
+    var showConfirm = !data.cancelled && data.stage === 1;
+    confirmBox.classList.toggle("hidden", !showConfirm);
+    var note = document.getElementById("moActionNote");
+    note.classList.add("hidden");
+    note.textContent = "";
+    card.classList.remove("hidden");
+  }
+
+  function lookup(num, phone){
+    hideError();
+    card.classList.add("hidden");
+    lookupBtn.disabled = true;
+    lookupBtn.textContent = "جارٍ البحث…";
+    fetch("/api/order-status", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ orderNum: num, phone: phone })
+    }).then(function(r){ return r.json(); }).then(function(data){
+      if (data && data.found) { data.phone = phone; render(data); }
+      else showError();
+    }).catch(function(){
+      showError("حصلت مشكلة في الاتصال — حاول مرة تانية بعد لحظة.");
+    }).then(function(){
+      lookupBtn.disabled = false;
+      lookupBtn.textContent = "اعرض حالة طلبي";
+    });
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var num = normNum(numInput.value);
+    var phone = normPhone(phoneInput.value);
+    if (num.length < 4) { showError("من فضلك اكتب رقم الطلب اللي وصلك بعد إرسال طلبك (مثال: NM-XXXXXX)."); numInput.focus(); return; }
+    if (!/^01[0-9]{9}$/.test(phone)) { showError("من فضلك اكتب رقم الموبايل اللي طلبت بيه — ١١ رقم يبدأ بـ 01."); phoneInput.focus(); return; }
+    lookup(num, phone);
+  });
+
+  function sendAction(action, btn){
+    if (!current) return;
+    var other = action === "تأكيد الطلب" ? document.getElementById("moCancelBtn") : document.getElementById("moConfirmBtn");
+    btn.disabled = true;
+    if (other) other.disabled = true;
+    var note = document.getElementById("moActionNote");
+    note.classList.add("hidden");
+    var payload = {
+      "access_key": ORDER_ACCESS_KEY,
+      "subject": "تأكيد طلب — نوفامارت",
+      "from_name": "نوفامارت",
+      "رقم الطلب": current.orderNum.slice(0, 16),
+      "رقم الموبايل": current.phone.slice(0, 13),
+      "الإجراء": action
+    };
+    fetch(ORDER_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); }).then(function(data){
+      if (!data || data.success !== true) throw new Error("send failed");
+      note.textContent = action === "تأكيد الطلب"
+        ? "تم استلام تأكيدك — طلبك هيبدأ تجهيزه، وتابع حالته من الصفحة دي."
+        : "تم استلام طلب الإلغاء — لو طلبك لسه ما اتشحنش هيتلغي، وحالته هتتحدث هنا في الصفحة دي.";
+      note.classList.remove("hidden");
+    }).catch(function(){
+      note.textContent = "حصلت مشكلة بسيطة في الإرسال — حاول مرة تانية بعد لحظة.";
+      note.classList.remove("hidden");
+      btn.disabled = false;
+      if (other) other.disabled = false;
+    });
+  }
+  document.getElementById("moConfirmBtn").addEventListener("click", function(){ sendAction("تأكيد الطلب", this); });
+  document.getElementById("moCancelBtn").addEventListener("click", function(){ sendAction("إلغاء الطلب", this); });
+
+  /* من شاشات النجاح: «تابع وأكّد طلبك من هنا» — تعبئة تلقائية وبحث فوري */
+  document.querySelectorAll("[data-track-order]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var last = window.__lastOrder;
+      if (!last || !last.num) return;
+      numInput.value = last.num;
+      phoneInput.value = normPhone(last.phone || "");
+      window.setTimeout(function(){
+        if (numInput.value && /^01[0-9]{9}$/.test(normPhone(phoneInput.value))) {
+          lookup(normNum(numInput.value), normPhone(phoneInput.value));
+        }
+      }, 350);
+    });
+  });
 })();
 </script>
 </body>
