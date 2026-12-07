@@ -352,6 +352,19 @@
     .hero h1{font-size:1.35rem}
     .trust .wrap{justify-content:flex-start}
   }
+
+  /* اسألنا — دعم تلقائي داخل المتجر (إجابات فورية) */
+  .askus{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad)}
+  .askus-sub{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.8}
+  .faq-list{display:grid;grid-template-columns:1fr;gap:10px}
+  .faq-item{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);overflow:hidden}
+  .faq-q{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;color:var(--navy);font-size:.95rem;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--btn-h)}
+  .faq-q::-webkit-details-marker{display:none}
+  .faq-q::after{content:"\25BE";color:var(--brand);font-size:1.05rem;line-height:1;transition:transform .2s ease;flex:0 0 auto}
+  .faq-item[open]{background:var(--card)}
+  .faq-item[open] .faq-q::after{transform:rotate(180deg)}
+  .faq-a{padding:0 14px 14px;color:var(--ink);font-size:.92rem;line-height:1.9}
+  .faq-a p{margin:0}
 </style>
 </head>
 <body>
@@ -551,6 +564,55 @@
     </div>
   </section>
 
+  <section class="block askus" id="askus">
+    <div class="sec-head">
+      <h2>اسألنا</h2>
+    </div>
+    <p class="askus-sub">إجابات فورية على أكتر أسئلة بتتكرر — ولو احتجت حاجة تانية، رد على رسالة التأكيد اللي هتوصلك على واتساب وهنرد عليك</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-q">إزاي أطلب؟</summary>
+        <div class="faq-a"><p>اختار المنتج اللي يعجبك، ودوس اطلب، واملأ اسمك ورقم موبايلك ومحافظتك وعنوانك بالتفصيل، ودوس إرسال الطلب. مش محتاج حساب ولا كلمة سر، والطلب بياخد رقم هتلاقيه في شاشة التأكيد.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">الدفع بيكون ازاي؟</summary>
+        <div class="faq-a"><p>الدفع كاش عند الاستلام بس — بتدفع للمندوب لما طلبك يوصلك. مفيش دفع إلكتروني ومفيش أي مبلغ مقدم.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">الشحن كام؟</summary>
+        <div class="faq-a"><p>الشحن حسب منطقتك وبيظهر لك داخل إجمالي الطلب قبل ما تبعته: القاهرة الكبرى 60 جنيه، إسكندرية والدلتا والقناة 80 جنيه، الصعيد وباقي المحافظات 100 جنيه. مفيش أي رسوم تانية فوق الإجمالي اللي شفته.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">مين هيكلمني بعد ما أطلب؟</summary>
+        <div class="faq-a"><p>هنبعت لك رسالة تأكيد على واتساب من نوفامارت، وبعدها هتوصلك مكالمة من قسم التأكيدات لتأكيد بياناتك والمنتج. طلبك بيتحرك للشحن بعد التأكيد.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">أتابع طلبي ازاي؟</summary>
+        <div class="faq-a"><p>هنبعت لك تحديثات طلبك على واتساب على نفس الرقم اللي طلبت بيه. ولو احتجت أي حاجة في أي وقت، رد على رسالة التأكيد وهنرد عليك.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">لو المنتج وصل فيه عيب أو تلف أعمل ايه؟</summary>
+        <div class="faq-a"><p>من قسم «طلب استبدال عيب مصنعي» هنا في المتجر املأ النموذج، وحق الاستبدال قائم — والرفض بسبب عيب مصنعي أو تلف مش بيتحمل العميل عنه أي شحن.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">لو رفضت استلام الطلب؟</summary>
+        <div class="faq-a"><p>في حالة رفض الاستلام عند الوصول دون سبب — بما فيها إن المنتج سليم بس مش عاجبك — تُحتسب تكلفة الشحن على العميل. أما الرفض بسبب عيب مصنعي أو تلف فلا يتحمّل العميل عنه أي شحن، وحق الاستبدال قائم كما هو.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">العروض دي لحد امتى؟</summary>
+        <div class="faq-a"><p>عروض الشتاء شغالة لحد 31 ديسمبر 2026، والخصم بيتحسب تلقائيًا: السعر اللي شايفه على المنتج هو سعر العرض، وهو اللي بيتحسب في إجمالي طلبك.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">أقدر أطلب قطعتين أو أكتر؟</summary>
+        <div class="faq-a"><p>أيوه — منتجات مختارة عليها سعر خاص للقطعتين بيظهر في صفحة المنتج، وتقدر كمان تزود الكمية من نموذج الطلب نفسه.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">أثبّت تطبيق نوفامارت ازاي؟</summary>
+        <div class="faq-a"><p>من زرار «ثبّت التطبيق» اللي في الصفحة — هيظهر لك تطبيق نوفامارت على شاشة موبايلك الرئيسية وتفتحه ملء الشاشة من غير متصفح.</p></div>
+      </details>
+    </div>
+  </section>
+
 </main>
 
 <nav class="appbar" aria-label="تنقّل التطبيق">
@@ -572,6 +634,7 @@
         <h4>خدمة العملاء</h4>
         <ul>
           <li>طلبك عند نوفامارت — من الطلب لحد الاستلام</li>
+          <li><a href="#askus">اسألنا — إجابات فورية على أسئلتك</a></li>
           <li><button type="button" class="foot-link-btn" data-open-replace>طلب استبدال عيب مصنعي — قدّمه من هنا برقم طلبك</button></li>
           <li><button type="button" class="foot-link-btn" data-open-merchant>بيع مع نوفامارت</button></li>
           <li>مكالمة تأكيد من قسم التأكيدات قبل الشحن</li>
