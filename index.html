@@ -569,9 +569,9 @@
   </section>
 
   <section class="block merchant-band" id="merchant">
-    <h2>عندك منتجات وعاوز تبيع معانا؟<span class="soon-badge">قريبًا</span></h2>
-    <p>برنامج شركاء نوفامارت للتجار والمورّدين بيجهز — هيتفتح قريبًا. سيب بياناتك وهنبلّغك أول ما يفتح.</p>
-    <button type="button" class="merchant-open-btn" data-open-merchant>سجّل اهتمامك — هنبلّغك عند الفتح</button>
+    <h2>عندك منتجات وعاوز تبيع معانا؟<span class="soon-badge">قائمة الانتظار مفتوحة</span></h2>
+    <p>قائمة انتظار التجار مفتوحة دلوقتي — سجّل بياناتك وهنراجع طلبك، وبنتواصل مع المقبولين عند بدء التعاقدات.</p>
+    <button type="button" class="merchant-open-btn" data-open-merchant>سجّل في قائمة انتظار التجار</button>
   </section>
 
   <section class="block policies" id="policies">
@@ -812,34 +812,76 @@
   </div>
 </div>
 
-<!-- ===== نموذج تسجيل اهتمام تاجر (قريبًا — قائمة انتظار) ===== -->
+<!-- ===== نموذج تسجيل تاجر (قائمة انتظار مفتوحة) ===== -->
 <div class="modal-overlay hidden" id="merchantModal" role="dialog" aria-modal="true" aria-labelledby="merchantTitle">
   <div class="modal">
     <button type="button" class="modal-close" id="merchantClose" aria-label="إغلاق">×</button>
     <div id="merchantFormWrap">
-      <h2 id="merchantTitle">بيع مع نوفامارت — قريبًا</h2>
-      <p class="merchant-intro">برنامج شركاء نوفامارت للتجار والمورّدين بيجهز ولسه ما فتحش. سيب بياناتك وهنبلّغك على رقمك أول ما يفتح باب الانضمام.</p>
+      <h2 id="merchantTitle">بيع مع نوفامارت — قائمة انتظار التجار</h2>
+      <p class="merchant-intro">سجّل بياناتك في قائمة انتظار التجار — بنراجع كل الطلبات، وبنتواصل مع المقبولين عند بدء التعاقدات. التقديم لا يعني قبولًا تلقائيًا، ومفيش أي رسوم تسجيل.</p>
       <div class="form-error" id="merchantError">حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.</div>
       <form id="merchantForm" novalidate>
         <div class="field">
-          <label for="mBizName">اسم النشاط</label>
-          <input type="text" id="mBizName" name="business_name" required placeholder="اسم المحل أو النشاط التجاري" />
+          <label for="mBizName">اسم النشاط التجاري</label>
+          <input type="text" id="mBizName" name="business_name" required maxlength="90" placeholder="اسم المحل أو النشاط التجاري" />
         </div>
         <div class="field">
-          <label for="mPhone">رقم الموبايل</label>
+          <label for="mOwnerName">اسم المسؤول</label>
+          <input type="text" id="mOwnerName" name="owner_name" required maxlength="90" placeholder="اسم الشخص المسؤول عن التعامل" />
+        </div>
+        <div class="field">
+          <label for="mPhone">رقم الموبايل / واتساب</label>
           <input type="tel" id="mPhone" name="phone" autocomplete="tel" inputmode="numeric" dir="ltr" style="text-align:right" required placeholder="01xxxxxxxxx" />
         </div>
         <div class="field">
-          <label for="mProductType">نوع المنتج</label>
-          <input type="text" id="mProductType" name="product_type" required placeholder="مثال: أدوات منزلية، إلكترونيات، منتجات تجميل…" />
+          <label for="mCity">المدينة / المحافظة</label>
+          <input type="text" id="mCity" name="city" required maxlength="90" placeholder="مثال: القاهرة، الجيزة، الإسكندرية…" />
         </div>
-        <p class="cod-note">بياناتك بتستخدم لإبلاغك أول ما يفتح باب الانضمام بس.</p>
-        <button type="submit" class="submit-btn" id="merchantSubmitBtn">سجّل اهتمامي</button>
+        <div class="field">
+          <label for="mProductType">نوع المنتجات</label>
+          <input type="text" id="mProductType" name="product_type" required maxlength="90" placeholder="مثال: أدوات منزلية، إلكترونيات، منتجات تجميل…" />
+        </div>
+        <p class="cod-note">اختياري: اكتب لحد 3 منتجات كمثال مع سعر توريدك لكل واحد — باختصار، منتج واحد في كل خانة.</p>
+        <div class="field">
+          <label for="mEx1">منتج مثال 1 + سعر توريدك</label>
+          <input type="text" id="mEx1" name="example_1" maxlength="90" placeholder="مثال: مساحة بخارية — توريد 250" />
+        </div>
+        <div class="field">
+          <label for="mEx2">منتج مثال 2 + سعر توريدك</label>
+          <input type="text" id="mEx2" name="example_2" maxlength="90" placeholder="مثال: مساحة بخارية — توريد 250" />
+        </div>
+        <div class="field">
+          <label for="mEx3">منتج مثال 3 + سعر توريدك</label>
+          <input type="text" id="mEx3" name="example_3" maxlength="90" placeholder="مثال: مساحة بخارية — توريد 250" />
+        </div>
+        <div class="field">
+          <label for="mShipDirect">تقدر تشحن مباشرة للعميل؟</label>
+          <select id="mShipDirect" name="ship_direct" required>
+            <option value="">اختر…</option>
+            <option value="نعم">نعم</option>
+            <option value="لا">لا</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mReturnCost">تقبل إن شحن رجوع الرفض والعيوب يكون على المورد؟</label>
+          <select id="mReturnCost" name="return_cost" required>
+            <option value="">اختر…</option>
+            <option value="نعم">نعم</option>
+            <option value="لا">لا</option>
+            <option value="نناقشها">نناقشها</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mMinQty">في حد أدنى لكمية الطلب؟ (اختياري)</label>
+          <input type="text" id="mMinQty" name="min_qty" maxlength="60" placeholder="مثال: لا يوجد — أو: 10 قطع" />
+        </div>
+        <p class="cod-note">بياناتك بتستخدم لمراجعة طلبك والتواصل معاك بخصوص الانضمام بس.</p>
+        <button type="submit" class="submit-btn" id="merchantSubmitBtn">سجّل في قائمة الانتظار</button>
       </form>
     </div>
     <div id="merchantSuccess" class="order-success hidden">
       <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
-      <p>تمام، سجلنا اهتمامك — هنبلّغك على رقمك أول ما يفتح باب الانضمام.</p>
+      <p>استلمنا طلبك وانضم لقائمة الانتظار. بنراجع كل الطلبات وبنتواصل مع المقبولين عند بدء التعاقدات — التقديم لا يعني قبولًا تلقائيًا.</p>
       <button type="button" id="merchantSuccessClose">تمام</button>
     </div>
   </div>
@@ -1518,7 +1560,7 @@ replaceForm.addEventListener("submit", function(e){
   });
 });
 
-/* ===== نموذج تسجيل اهتمام تاجر (قريبًا — قائمة انتظار) ===== */
+/* ===== نموذج تسجيل تاجر (قائمة انتظار مفتوحة) ===== */
 var merchantModal = document.getElementById("merchantModal");
 var merchantForm = document.getElementById("merchantForm");
 
@@ -1546,31 +1588,51 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !mer
 merchantForm.addEventListener("submit", function(e){
   e.preventDefault();
   var bizName = document.getElementById("mBizName").value.trim();
+  var ownerName = document.getElementById("mOwnerName").value.trim();
   var mPhone = document.getElementById("mPhone").value.trim();
+  var mCity = document.getElementById("mCity").value.trim();
   var productType = document.getElementById("mProductType").value.trim();
+  var ex1 = document.getElementById("mEx1").value.trim();
+  var ex2 = document.getElementById("mEx2").value.trim();
+  var ex3 = document.getElementById("mEx3").value.trim();
+  var shipDirect = document.getElementById("mShipDirect").value;
+  var returnCost = document.getElementById("mReturnCost").value;
+  var minQty = document.getElementById("mMinQty").value.trim();
   var mErr = document.getElementById("merchantError");
   function mFail(msg){
     mErr.textContent = msg;
     mErr.classList.add("show");
   }
-  if (bizName.length < 3) { mFail("من فضلك اكتب اسم النشاط."); document.getElementById("mBizName").focus(); return; }
+  if (bizName.length < 3) { mFail("من فضلك اكتب اسم النشاط التجاري."); document.getElementById("mBizName").focus(); return; }
+  if (ownerName.length < 3) { mFail("من فضلك اكتب اسم المسؤول."); document.getElementById("mOwnerName").focus(); return; }
   if (!/^01[0-9]{9}$/.test(mPhone.replace(/[\s-]/g,""))) { mFail("من فضلك اكتب رقم موبايل صحيح يبدأ بـ 01 ومن 11 رقم."); document.getElementById("mPhone").focus(); return; }
-  if (productType.length < 3) { mFail("من فضلك اكتب نوع المنتج اللي بتقدمه."); document.getElementById("mProductType").focus(); return; }
+  if (mCity.length < 2) { mFail("من فضلك اكتب المدينة أو المحافظة."); document.getElementById("mCity").focus(); return; }
+  if (productType.length < 3) { mFail("من فضلك اكتب نوع المنتجات اللي بتقدمها."); document.getElementById("mProductType").focus(); return; }
+  if (!shipDirect) { mFail("من فضلك اختر: تقدر تشحن مباشرة للعميل ولا لا."); document.getElementById("mShipDirect").focus(); return; }
+  if (!returnCost) { mFail("من فضلك اختر موقفك من شحن رجوع الرفض والعيوب."); document.getElementById("mReturnCost").focus(); return; }
 
   var mBtn = document.getElementById("merchantSubmitBtn");
   mBtn.disabled = true;
-  mBtn.textContent = "جارٍ تسجيل اهتمامك…";
+  mBtn.textContent = "جارٍ تسجيل طلبك…";
   mErr.classList.remove("show");
 
   var mPayload = {
     "access_key": ORDER_ACCESS_KEY,
-    "subject": "اهتمام تاجر (قريبًا) — نوفامارت",
+    "subject": "طلب تسجيل تاجر — قائمة انتظار — نوفامارت",
     "from_name": "نوفامارت",
-    "نوع الطلب": "اهتمام تاجر — قائمة انتظار",
-    "اسم النشاط": bizName,
-    "رقم الموبايل": mPhone,
-    "نوع المنتج": productType
+    "نوع الطلب": "تسجيل تاجر — قائمة انتظار",
+    "اسم النشاط التجاري": bizName,
+    "اسم المسؤول": ownerName,
+    "رقم الموبايل / واتساب": mPhone,
+    "المدينة / المحافظة": mCity,
+    "نوع المنتجات": productType,
+    "شحن مباشر للعميل": shipDirect,
+    "شحن رجوع الرفض والعيوب على المورد": returnCost
   };
+  if (ex1) mPayload["منتج مثال 1 + سعر التوريد"] = ex1;
+  if (ex2) mPayload["منتج مثال 2 + سعر التوريد"] = ex2;
+  if (ex3) mPayload["منتج مثال 3 + سعر التوريد"] = ex3;
+  if (minQty) mPayload["حد أدنى لكمية الطلب"] = minQty;
 
   fetch(ORDER_ENDPOINT, {
     method: "POST",
@@ -1584,10 +1646,10 @@ merchantForm.addEventListener("submit", function(e){
     document.getElementById("merchantFormWrap").classList.add("hidden");
     document.getElementById("merchantSuccess").classList.remove("hidden");
     mBtn.disabled = false;
-    mBtn.textContent = "سجّل اهتمامي";
+    mBtn.textContent = "سجّل في قائمة الانتظار";
   }).catch(function(){
     mBtn.disabled = false;
-    mBtn.textContent = "سجّل اهتمامي";
+    mBtn.textContent = "سجّل في قائمة الانتظار";
     mFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
   });
 });
