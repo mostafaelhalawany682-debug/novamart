@@ -267,6 +267,8 @@
   .merchant-open-btn{border:1.5px solid var(--navy);background:var(--card);color:var(--navy);font-weight:900;border-radius:var(--r-btn);padding:var(--btn-pad);cursor:pointer;font-size:.92rem;min-height:var(--btn-h)}
   .merchant-open-btn:hover{background:var(--navy);color:var(--card)}
   .merchant-intro{font-size:.92rem;color:var(--muted);line-height:1.8;margin:0 0 14px;font-weight:600}
+  .partner-agree{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;line-height:1.8;font-weight:600;color:var(--ink);margin-bottom:12px;cursor:pointer}
+  .partner-agree input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
   .empty-msg .merchant-open-btn{margin-top:12px}
   .soon-badge{display:inline-block;background:var(--gold);color:var(--on-gold);font-size:.75rem;font-weight:900;padding:3px 12px;border-radius:var(--r-pill);vertical-align:middle;margin-inline-start:8px}
 
@@ -625,6 +627,12 @@
     <button type="button" class="merchant-open-btn" data-open-merchant>سجّل في قائمة انتظار التجار</button>
   </section>
 
+  <section class="block merchant-band" id="partners">
+    <h2>بِع مع نوفامارت — شركاء البيع</h2>
+    <p>عاوز تبيع من غير رأس مال ولا مخزون؟ سوّق منتجات نوفامارت لجمهورك وبيع <b>باسم نوفامارت</b> — وعلينا إحنا الشحن والتأكيد والمتابعة والدعم من أول الطلب لحد التسليم. عمولتك على كل طلب بيتسلّم بتطلع من هامشنا إحنا، وسعر العميل في المتجر ما بيتغيرش أبدًا. الصرف أسبوعي وبيبدأ من 200 جنيه. التقديم بطلب بنراجعه — والقبول مش تلقائي ومفيش وعد بموعد بدء.</p>
+    <button type="button" class="merchant-open-btn" data-open-partner>قدّم طلب شريك بيع</button>
+  </section>
+
   <section class="block policies" id="policies">
     <div class="sec-head">
       <h2>سياساتنا</h2>
@@ -780,6 +788,7 @@
           <li><a href="#request-product">اطلب منتج</a></li>
           <li><button type="button" class="foot-link-btn" data-open-replace>طلب استبدال عيب مصنعي — قدّمه من هنا برقم طلبك</button></li>
           <li><button type="button" class="foot-link-btn" data-open-merchant>بيع مع نوفامارت</button></li>
+          <li><a href="#partners">بِع مع نوفامارت</a></li>
           <li>تأكيد طلبك من «صفحة طلبك» + مكالمة تحقق من قسم التأكيدات</li>
           <li>الدفع عند الاستلام — ادفع لما طلبك يوصلك</li>
           <li>توصيل لحد باب البيت في كل المحافظات</li>
@@ -839,6 +848,10 @@
         <div class="field">
           <label for="fAddress">العنوان بالتفصيل</label>
           <textarea id="fAddress" name="address" autocomplete="street-address" required placeholder="الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة"></textarea>
+        </div>
+        <div class="field">
+          <label for="fPartnerCode">كود الشريك (اختياري)</label>
+          <input type="text" id="fPartnerCode" name="partner_code" maxlength="10" placeholder="لو عرفت المنتج عن طريق شريك نوفامارت، اكتب كوده هنا" />
         </div>
         <div class="field">
           <label for="fQty">الكمية</label>
@@ -1000,6 +1013,51 @@
   </div>
 </div>
 
+<!-- ===== نموذج تقديم شريك بيع (شركاء نوفامارت) ===== -->
+<div class="modal-overlay hidden" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="partnerClose" aria-label="إغلاق">×</button>
+    <div id="partnerFormWrap">
+      <h2 id="partnerTitle">بِع مع نوفامارت — طلب شريك بيع</h2>
+      <p class="merchant-intro">شركاء نوفامارت بيبيعوا باسم نوفامارت بس: لا رأس مال ولا مخزون عليك، ونوفامارت مسؤولة عن التأكيد والشحن والمتابعة والدعم لحد التسليم. عمولتك بتطلع من هامشنا على كل طلب بيتسلّم، والصرف أسبوعي وبيبدأ من 200 جنيه. بنراجع كل الطلبات وبنتواصل مع المقبولين — التقديم لا يعني قبولًا تلقائيًا، ومفيش أي رسوم تقديم.</p>
+      <div class="form-error" id="partnerError">حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.</div>
+      <form id="partnerForm" novalidate>
+        <div class="field">
+          <label for="pFullName">الاسم بالكامل</label>
+          <input type="text" id="pFullName" name="full_name" autocomplete="name" required maxlength="90" placeholder="اكتب اسمك بالكامل" />
+        </div>
+        <div class="field">
+          <label for="pPhone">رقم الموبايل</label>
+          <input type="tel" id="pPhone" name="phone" autocomplete="tel" inputmode="numeric" dir="ltr" style="text-align:right" required placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="pCity">المدينة / المحافظة</label>
+          <input type="text" id="pCity" name="city" required maxlength="90" placeholder="مثال: القاهرة، الجيزة، الإسكندرية…" />
+        </div>
+        <div class="field">
+          <label for="pChannels">بتبيع فين؟ (اختياري)</label>
+          <input type="text" id="pChannels" name="channels" maxlength="90" placeholder="مثال: صفحة فيسبوك، جروب، تيك توك…" />
+        </div>
+        <div class="field">
+          <label for="pCategories">فئات المنتجات اللي مهتم تبيعها</label>
+          <input type="text" id="pCategories" name="categories" required maxlength="90" placeholder="مثال: أدوات منزلية، إلكترونيات، ألعاب أطفال…" />
+        </div>
+        <label class="partner-agree" for="pAgree">
+          <input type="checkbox" id="pAgree" name="agree" required />
+          <span>أوافق على البيع باسم نوفامارت فقط، واستخدام المواد التسويقية المعتمدة من نوفامارت فقط، وعدم تقديم أي وعود خارج سياسات نوفامارت المنشورة، وخصم رسوم رفض عملائي من رصيد عمولتي</span>
+        </label>
+        <p class="cod-note">بياناتك بتستخدم لمراجعة طلبك والتواصل معاك بخصوص برنامج الشركاء بس.</p>
+        <button type="submit" class="submit-btn" id="partnerSubmitBtn">ابعت طلب الشريك</button>
+      </form>
+    </div>
+    <div id="partnerSuccess" class="order-success hidden">
+      <div class="ok-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+      <p>استلمنا طلبك وبقى قيد المراجعة. بنراجع كل طلبات الشركاء وبنتواصل مع المقبولين بس — التقديم لا يعني قبولًا تلقائيًا ومفيش موعد بدء موعود.</p>
+      <button type="button" id="partnerSuccessClose">تمام</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== نموذج اطلب منتج (المتجر بيكبر بطلباتكم) ===== -->
 <div class="modal-overlay hidden" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
   <div class="modal">
@@ -1066,6 +1124,10 @@
           <div class="field">
             <label for="cAddress">العنوان بالتفصيل</label>
             <textarea id="cAddress" name="address" autocomplete="street-address" required placeholder="الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة"></textarea>
+          </div>
+          <div class="field">
+            <label for="cPartnerCode">كود الشريك (اختياري)</label>
+            <input type="text" id="cPartnerCode" name="partner_code" maxlength="10" placeholder="لو عرفت المنتجات عن طريق شريك نوفامارت، اكتب كوده هنا" />
           </div>
           <div class="sum-row"><span>سعر المنتجات</span><span id="cartSumSubtotal"></span></div>
           <div class="sum-row"><span>الشحن</span><span id="cartSumShipping">يُحسب بعد اختيار المحافظة</span></div>
@@ -1632,6 +1694,9 @@ form.addEventListener("submit", function(e){
     "كود المنتج الداخلي": currentProduct.code
   };
 
+  var partnerCode = document.getElementById("fPartnerCode").value.trim().slice(0, 10);
+  if (partnerCode) payload["كود الشريك"] = partnerCode;
+
   if (salePrice(currentProduct) !== null) {
     payload["سعر ما قبل العرض"] = fmt(currentProduct.price);
     payload["العرض"] = "عرض الشتاء — خصم " + discountPct(currentProduct) + "%";
@@ -1830,6 +1895,88 @@ merchantForm.addEventListener("submit", function(e){
     mBtn.disabled = false;
     mBtn.textContent = "سجّل في قائمة الانتظار";
     mFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
+  });
+});
+
+/* ===== نموذج تقديم شريك بيع (شركاء نوفامارت) ===== */
+var partnerModal = document.getElementById("partnerModal");
+var partnerForm = document.getElementById("partnerForm");
+
+function openPartner(){
+  document.getElementById("partnerFormWrap").classList.remove("hidden");
+  document.getElementById("partnerSuccess").classList.add("hidden");
+  document.getElementById("partnerError").classList.remove("show");
+  partnerForm.reset();
+  partnerModal.classList.remove("hidden");
+  document.body.classList.add("no-scroll");
+  document.getElementById("pFullName").focus();
+}
+function closePartner(){
+  partnerModal.classList.add("hidden");
+  document.body.classList.remove("no-scroll");
+}
+document.querySelectorAll("[data-open-partner]").forEach(function(b){
+  b.addEventListener("click", openPartner);
+});
+document.getElementById("partnerClose").addEventListener("click", closePartner);
+document.getElementById("partnerSuccessClose").addEventListener("click", closePartner);
+partnerModal.addEventListener("click", function(e){ if (e.target === partnerModal) closePartner(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !partnerModal.classList.contains("hidden")) closePartner(); });
+
+partnerForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  var pName = document.getElementById("pFullName").value.trim().slice(0, 90);
+  var pPhone = document.getElementById("pPhone").value.trim();
+  var pCity = document.getElementById("pCity").value.trim().slice(0, 90);
+  var pChannels = document.getElementById("pChannels").value.trim().slice(0, 90);
+  var pCategories = document.getElementById("pCategories").value.trim().slice(0, 90);
+  var pAgree = document.getElementById("pAgree").checked;
+  var pErr = document.getElementById("partnerError");
+  function pFail(msg){
+    pErr.textContent = msg;
+    pErr.classList.add("show");
+  }
+  if (pName.length < 3) { pFail("من فضلك اكتب الاسم بالكامل."); document.getElementById("pFullName").focus(); return; }
+  if (!/^01[0-9]{9}$/.test(pPhone.replace(/[\s-]/g,""))) { pFail("من فضلك اكتب رقم موبايل صحيح يبدأ بـ 01 ومن 11 رقم."); document.getElementById("pPhone").focus(); return; }
+  if (pCity.length < 2) { pFail("من فضلك اكتب المدينة أو المحافظة."); document.getElementById("pCity").focus(); return; }
+  if (pCategories.length < 3) { pFail("من فضلك اكتب فئات المنتجات اللي مهتم تبيعها."); document.getElementById("pCategories").focus(); return; }
+  if (!pAgree) { pFail("لازم توافق على شروط البيع باسم نوفامارت عشان تكمل التقديم."); document.getElementById("pAgree").focus(); return; }
+
+  var pBtn = document.getElementById("partnerSubmitBtn");
+  pBtn.disabled = true;
+  pBtn.textContent = "جارٍ إرسال طلبك…";
+  pErr.classList.remove("show");
+
+  var pPayload = {
+    "access_key": ORDER_ACCESS_KEY,
+    "subject": "طلب شريك بيع — نوفامارت",
+    "from_name": "نوفامارت",
+    "نوع الطلب": "تقديم شريك بيع",
+    "الاسم بالكامل": pName,
+    "رقم الموبايل": pPhone,
+    "المدينة / المحافظة": pCity,
+    "فئات المنتجات المهتم بيها": pCategories,
+    "إقرار الشريك": "موافق — البيع باسم نوفامارت فقط، مواد تسويقية معتمدة فقط، لا وعود خارج السياسات، وخصم رسوم رفض عملائي من رصيد عمولتي"
+  };
+  if (pChannels) pPayload["قنوات البيع"] = pChannels;
+
+  fetch(ORDER_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(pPayload)
+  }).then(function(res){
+    if (!res.ok) throw new Error("send failed");
+    return res.json();
+  }).then(function(data){
+    if (!data || data.success !== true) throw new Error("send failed");
+    document.getElementById("partnerFormWrap").classList.add("hidden");
+    document.getElementById("partnerSuccess").classList.remove("hidden");
+    pBtn.disabled = false;
+    pBtn.textContent = "ابعت طلب الشريك";
+  }).catch(function(){
+    pBtn.disabled = false;
+    pBtn.textContent = "ابعت طلب الشريك";
+    pFail("حصلت مشكلة بسيطة في إرسال الطلب — حاول مرة تانية بعد لحظة.");
   });
 });
 
@@ -2196,6 +2343,8 @@ cartForm.addEventListener("submit", function(e){
   var lines = keys.map(function(k){ return { product: PRODUCTS[k], qty: cartItems[k] }; });
   var orderNum = "NM-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(10 + Math.random() * 90);
   var payload = buildCartPayload(lines, { name: name, phone: phone, gov: gov, address: address }, orderNum);
+  var cPartnerCode = document.getElementById("cPartnerCode").value.trim().slice(0, 10);
+  if (cPartnerCode) payload["كود الشريك"] = cPartnerCode;
   var zone = zoneOf(gov);
 
   fetch(ORDER_ENDPOINT, {
