@@ -1082,6 +1082,53 @@
 var ORDER_ENDPOINT = "https://api.web3forms.com/submit";
 var ORDER_ACCESS_KEY = "b2eda753-17cf-4ad7-bcc8-506802d954f0";
 
+/* ============================================================
+   حارس إرسال النماذج (nmSafe + nmSubmit):
+   Web3Forms يرفض أي قيمة حقل مفردة أطول من ~104 بايت UTF-8
+   (نحو 57 حرفًا عربيًا)، فكل إرسال للنماذج يمر من هنا:
+   - nmSafe يقسم أي قيمة أطول من 50 حرفًا إلى أجزاء ≤48 حرفًا
+     بمفاتيح متتابعة: «الحقل»، «الحقل (2)»، «الحقل (3)»…
+   - nmSubmit يعيد المحاولة مرة بنفس الحمولة، ثم مرة أخيرة
+     بحمولة بدون الحقول الوصفية الاختيارية، قبل إظهار أي
+     فشل للعميل.
+   ============================================================ */
+function nmSafe(payload){
+  var out = {};
+  Object.keys(payload).forEach(function(key){
+    var val = payload[key];
+    if (typeof val !== "string" || val.length <= 50) { out[key] = val; return; }
+    var n = 0;
+    for (var i = 0; i < val.length; i += 48) {
+      n++;
+      out[n === 1 ? key : key + " (" + n + ")"] = val.slice(i, i + 48);
+    }
+  });
+  return out;
+}
+function nmSubmitOnce(payload){
+  return fetch(ORDER_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(nmSafe(payload))
+  }).then(function(res){ return res.json(); }).catch(function(){ return { success: false }; });
+}
+function nmSubmit(payload){
+  return nmSubmitOnce(payload).then(function(data){
+    if (data && data.success === true) return data;
+    return new Promise(function(resolve){ setTimeout(resolve, 1200); }).then(function(){
+      return nmSubmitOnce(payload);
+    }).then(function(data2){
+      if (data2 && data2.success === true) return data2;
+      var slim = {};
+      Object.keys(payload).forEach(function(k){
+        if (k === "تنبيه التأكيد" || k === "تعريف المتصل" || k === "خطوة التأكيد" || k === "مدة التوصيل المتوقعة") return;
+        slim[k] = payload[k];
+      });
+      return nmSubmitOnce(slim);
+    });
+  });
+}
+
 var CATS = [
   {id:"all", name:"الكل"},
   {id:"oud", name:"عطور وبخور"},
@@ -1420,10 +1467,10 @@ form.addEventListener("submit", function(e){
     "سعر المنتجات": fmt(subtotal),
     "الشحن": fmt(zone.fee) + " (" + zone.name + ")",
     "الإجمالي عند الاستلام": fmt(grandTotal),
-    "مدة التوصيل المتوقعة": zone.days + " بعد تأكيد الطلب",
+    "مدة التوصيل المتوقعة": "عادةً ٢–٣ أيام للمدن الكبيرة و٤–٥ لباقي المناطق",
     "خطوة التأكيد": "تأكيد العميل من صفحة طلبك داخل المتجر",
     "تعريف المتصل": "يعرّف نفسه بقسم التأكيدات ويذكر رقم الطلب وتفاصيله",
-    "تنبيه التأكيد": "لا يتحرك الطلب للشحن قبل تأكيد العميل من صفحة الطلب",
+    "تنبيه التأكيد": "لا يتحرك الطلب للشحن قبل تأكيد العميل",
     "اسم العميل": name,
     "رقم الجوال": phone,
     "المدينة / المنطقة": city,
@@ -1438,14 +1485,7 @@ form.addEventListener("submit", function(e){
     payload["العرض"] = "عرض الشتاء — خصم " + discountPct(currentProduct) + "%";
   }
 
-  fetch(ORDER_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(payload)
-  }).then(function(res){
-    if (!res.ok) throw new Error("send failed");
-    return res.json();
-  }).then(function(data){
+  nmSubmit(payload).then(function(data){
     if (!data || data.success !== true) throw new Error("send failed");
     document.getElementById("successOrderNum").textContent = orderNum;
     window.__lastOrder = { num: orderNum, phone: phone };
@@ -1563,10 +1603,10 @@ function buildCartPayload(lines, cust, orderNum){
   payload["إجمالي المنتجات"] = fmt(subtotal);
   payload["الشحن"] = fmt(zone.fee) + " (" + zone.name + ")";
   payload["الإجمالي النهائي"] = fmt(subtotal + zone.fee);
-  payload["مدة التوصيل المتوقعة"] = zone.days + " بعد تأكيد الطلب";
+  payload["مدة التوصيل المتوقعة"] = "عادةً ٢–٣ أيام للمدن الكبيرة و٤–٥ لباقي المناطق";
   payload["خطوة التأكيد"] = "تأكيد العميل من صفحة طلبك داخل المتجر";
   payload["تعريف المتصل"] = "يعرّف نفسه بقسم التأكيدات ويذكر رقم الطلب وتفاصيله";
-  payload["تنبيه التأكيد"] = "لا يتحرك الطلب للشحن قبل تأكيد العميل من صفحة الطلب";
+  payload["تنبيه التأكيد"] = "لا يتحرك الطلب للشحن قبل تأكيد العميل";
   payload["اسم العميل"] = cust.name;
   payload["رقم الجوال"] = cust.phone;
   payload["المدينة / المنطقة"] = cust.city;
@@ -1740,14 +1780,7 @@ cartForm.addEventListener("submit", function(e){
   var payload = buildCartPayload(lines, { name: name, phone: phone, city: city, address: address, natAddr: natAddr }, orderNum);
   var zone = zoneOf();
 
-  fetch(ORDER_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(payload)
-  }).then(function(res){
-    if (!res.ok) throw new Error("send failed");
-    return res.json();
-  }).then(function(data){
+  nmSubmit(payload).then(function(data){
     if (!data || data.success !== true) throw new Error("send failed");
     document.getElementById("cartSuccessOrderNum").textContent = orderNum;
     window.__lastOrder = { num: orderNum, phone: phone };
@@ -2110,11 +2143,7 @@ cartForm.addEventListener("submit", function(e){
       "رقم الجوال": current.phone.slice(0, 13),
       "الإجراء": action
     };
-    fetch(ORDER_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function(r){ return r.json(); }).then(function(data){
+    nmSubmit(payload).then(function(data){
       if (!data || data.success !== true) throw new Error("send failed");
       note.textContent = action === "تأكيد الطلب"
         ? "تم استلام تأكيدك — طلبك هيبدأ تجهيزه، وتابع حالته من الصفحة دي."
