@@ -544,6 +544,8 @@
     <div class="grid" id="dealsGrid"></div>
   </section>
 
+  <a href="#partners" style="display:block;margin:14px;padding:16px;border-radius:14px;background:linear-gradient(135deg,#f5c542,#e8a812);color:#1a1405;text-align:center;font-weight:800;font-size:18px;text-decoration:none">اكسب مع نوفامارت 💰 عمولة لحد 200 جنيه من قطعة واحدة، وفلوسك وقتي يوم التسليم — دوس هنا وابدأ</a>
+
   <section class="block" id="heroes">
     <div class="sec-head">
       <h2>مختارات نوفامارت</h2>
@@ -788,10 +790,17 @@
 
   <section class="block" id="partners">
     <h2>شركاء نوفامارت — اكسب من البيع معانا</h2>
-    <p>بيع باسم نوفامارت وبأسعار المتجر الثابتة، من غير ما تشتري بضاعة ولا تخزن. إحنا نتولى التأكيد والشحن والتحصيل عند الاستلام، وانت تاخد <b>عمولة قوية من أول يوم</b> عن كل طلب يوصل ويتسلم فعلاً. الصرف تاني يوم من تسليم الطلب بحد أدنى 100 جنيه، فودافون كاش أو إنستاباي. سعر العميل ثابت ومش بيتغير بسببك.</p>
+    <p>بيع باسم نوفامارت وبأسعار المتجر الثابتة، من غير ما تشتري بضاعة ولا تخزن. إحنا نتولى التأكيد والشحن والتحصيل عند الاستلام، وانت تاخد <b>عمولة قوية من أول يوم</b> عن كل طلب يوصل ويتسلم فعلاً. الصرف وقتي في نفس يوم التسليم ومن غير حد أدنى، فودافون كاش أو إنستاباي. سعر العميل ثابت ومش بيتغير بسببك.</p>
     <p><b>عمولتك من كل منتج قدامك قبل ما تبيع:</b></p>
     <div id="partnerList"></div>
-    <p>عاوز تبدأ؟ سجل اسمك ورقم موبايلك من قسم «اطلب المنتج ده» أو كلمنا من تبويب الدعم، وهنبعت لك كود الشريك والمواد التسويقية الجاهزة.</p>
+    <p><b>ابدأ دلوقتي:</b> اكتب اسمك ورقم موبايلك ورقم محفظتك، وهيطلع لك رابطك الشخصي فوراً. انشره مع صور منتجاتنا، وأي طلب ييجي من رابطك يتسجل باسمك تلقائياً وعمولته تتحول لك وقتي يوم التسليم.</p>
+    <div style="display:grid;gap:10px;max-width:480px">
+      <input type="text" id="partnerName" placeholder="اسمك" style="padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px" />
+      <input type="tel" id="partnerPhone" placeholder="رقم موبايلك" style="padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px" />
+      <input type="tel" id="partnerWallet" placeholder="رقم فودافون كاش أو إنستاباي" style="padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px" />
+      <button type="button" id="partnerJoin" style="padding:14px;border:0;border-radius:10px;background:#f5c542;font-weight:800;font-size:17px;cursor:pointer">اعمل رابطي الشخصي</button>
+      <p id="partnerLink" style="font-weight:800;word-break:break-all"></p>
+    </div>
   </section>
 </main>
 
@@ -802,6 +811,7 @@
   <a href="#shop" data-nav="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.16 14h9.69c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.3 5H5.21l-.94-2H1v2h2l3.6 7.59L5.24 17A2 2 0 0 0 7 20h12v-2H7.42a.25.25 0 0 1-.22-.37z"/></svg>المتجر</a>
   <a href="#how" data-nav="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a1 1 0 0 0-1 1v11h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-5l-3-4zM7 18.5A1.5 1.5 0 1 1 8.5 17 1.5 1.5 0 0 1 7 18.5zm10 0A1.5 1.5 0 1 1 18.5 17 1.5 1.5 0 0 1 17 18.5zM17 12V9.5h2.5l2 2.5z"/></svg>إزاي بنشتغل</a>
   <a href="#myorder" data-nav="myorder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>طلبك</a>
+  <a href="#partners" data-nav="partners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>اكسب معانا</a>
   <a href="#askus" data-nav="askus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>الدعم</a>
 </nav>
 
@@ -1378,11 +1388,15 @@ function nmSubmit(payload){
 
 var CATS = [
   {id:"all", name:"الكل"},
+  {id:"deals", name:"عروض النهارده"},
+  {id:"under200", name:"أقل من 200 جنيه"},
+  {id:"under350", name:"أقل من 350 جنيه"},
   {id:"home", name:"المنزل والمطبخ"},
-  {id:"electronics", name:"إلكترونيات"},
-  {id:"beauty", name:"الصحة والجمال"},
+  {id:"beauty", name:"المكياج والعناية"},
+  {id:"electronics", name:"إلكترونيات وإكسسوارات"},
   {id:"kids", name:"أطفال وألعاب"},
   {id:"cars", name:"سيارات"},
+  {id:"winter", name:"الشتاء والدفا"},
   {id:"fun", name:"ترفيه وألعاب"},
   {id:"tools", name:"أدوات وعدد"}
 ];
@@ -1697,6 +1711,10 @@ function normAr(s){
 /* قسم «ترفيه وألعاب» يشمل أجهزة الجيمينج المصنّفة إلكترونيات */
 function inActiveCat(p){
   if (activeCat === "all") return true;
+  if (activeCat === "deals") return salePrice(p) !== null;
+  if (activeCat === "under200") return effPrice(p) < 200;
+  if (activeCat === "under350") return effPrice(p) < 350;
+  if (activeCat === "winter") return /بطانية|لحاف|دفاية|شتو|موكيت/i.test(p.name);
   if (activeCat === "fun") return p.cat === "fun" || (p.cat === "electronics" && /game|ألعاب|R36S/i.test(p.name));
   return p.cat === activeCat;
 }
@@ -1715,7 +1733,7 @@ function render(){
     /* كل قسم منتجاته لوحدها بعنوانه */
     var html = "";
     CATS.forEach(function(c){
-      if (c.id === "all") return;
+      if (c.id === "all" || c.id === "deals" || c.id === "under200" || c.id === "under350" || c.id === "winter") return;
       var items = list.filter(function(p){ return p.cat === c.id; });
       if (!items.length) return;
       html += '<h3 class="cat-head">' + c.name + '</h3>';
@@ -2952,6 +2970,34 @@ var PARTNER_COMM={"NM-01": 150, "NM-02": 160, "NM-03": 130, "NM-04": 130, "NM-05
   var rows=PRODUCTS.filter(function(p){return PARTNER_COMM[p.code];}).map(function(p){return {name:p.name,price:p.price,comm:PARTNER_COMM[p.code]};});
   rows.sort(function(a,b){return b.comm-a.comm;});
   el.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:right;padding:8px;border-bottom:2px solid #f5c542">المنتج</th><th style="padding:8px;border-bottom:2px solid #f5c542">سعر البيع</th><th style="padding:8px;border-bottom:2px solid #f5c542">عمولتك</th></tr>'+rows.map(function(r){return '<tr><td style="padding:8px;border-bottom:1px solid #ddd">'+r.name+'</td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:center">'+r.price+' جنيه</td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:center;font-weight:800">'+r.comm+' جنيه</td></tr>';}).join("")+'</table>';
+})();
+</script>
+
+<script>
+(function(){
+  /* رابط الشريك: ?p=code يملأ كود الشريك تلقائياً في نموذج الطلب */
+  try{
+    var p=new URLSearchParams(location.search).get("p");
+    if(p){ localStorage.setItem("nm_partner",p.slice(0,10)); }
+    var saved=localStorage.getItem("nm_partner");
+    if(saved){ var f=document.getElementById("fPartnerCode"); if(f) f.value=saved; }
+  }catch(e){}
+  var btn=document.getElementById("partnerJoin");
+  if(btn) btn.addEventListener("click",function(){
+    var name=document.getElementById("partnerName").value.trim();
+    var phone=document.getElementById("partnerPhone").value.trim();
+    var wallet=document.getElementById("partnerWallet").value.trim();
+    var out=document.getElementById("partnerLink");
+    if(!name||phone.length<10){ out.textContent="اكتب اسمك ورقم موبايلك صح الأول."; return; }
+    var code=(name.replace(/[^a-zA-Z0-9]/g,"").slice(0,4)||"nv")+phone.slice(-4);
+    var link=location.origin+location.pathname+"?p="+code;
+    out.innerHTML="رابطك الشخصي جاهز، انسخه وانشره:<br/>"+link;
+    try{
+      fetch(ORDER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        access_key:ORDER_ACCESS_KEY,subject:"شريك جديد — نوفامارت",from_name:"نوفامارت",
+        "اسم الشريك":name,"رقم الموبايل":phone,"رقم المحفظة":wallet,"كود الشريك":code,"الرابط الشخصي":link})});
+    }catch(e){}
+  });
 })();
 </script>
 </body>
