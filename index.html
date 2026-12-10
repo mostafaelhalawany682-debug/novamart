@@ -108,6 +108,7 @@
 
   /* Product grid & cards */
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .cat-head{grid-column:1/-1;font-size:22px;font-weight:800;color:var(--ink);margin:26px 0 2px;padding-bottom:8px;border-bottom:3px solid var(--gold,#f5c542)}
   @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
   @media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
   @media(min-width:1200px){.grid{grid-template-columns:repeat(5,1fr)}}
@@ -1700,9 +1701,22 @@ function render(){
     return true;
   });
   var grid = document.getElementById("grid");
-  grid.innerHTML = list.length
-    ? list.map(function(p){ return cardHTML(p, PRODUCTS.indexOf(p)); }).join("")
-    : '<div class="empty-msg">مفيش منتجات مطابقة — جرّب كلمة بحث تانية أو قسم تاني.<br/><button type="button" class="merchant-open-btn" data-open-request>اطلب المنتج ده</button></div>';
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty-msg">مفيش منتجات مطابقة — جرّب كلمة بحث تانية أو قسم تاني.<br/><button type="button" class="merchant-open-btn" data-open-request>اطلب المنتج ده</button></div>';
+  } else if (activeCat === "all" && !q) {
+    /* كل قسم منتجاته لوحدها بعنوانه */
+    var html = "";
+    CATS.forEach(function(c){
+      if (c.id === "all") return;
+      var items = list.filter(function(p){ return p.cat === c.id; });
+      if (!items.length) return;
+      html += '<h3 class="cat-head">' + c.name + '</h3>';
+      html += items.map(function(p){ return cardHTML(p, PRODUCTS.indexOf(p)); }).join("");
+    });
+    grid.innerHTML = html;
+  } else {
+    grid.innerHTML = list.map(function(p){ return cardHTML(p, PRODUCTS.indexOf(p)); }).join("");
+  }
   document.querySelectorAll("#catChips button").forEach(function(b){
     b.classList.toggle("active", b.getAttribute("data-cat")===activeCat);
   });
