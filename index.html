@@ -62,7 +62,7 @@
   .wrap{max-width:1240px;margin:0 auto;padding:0 12px}
 
   /* ===== Header ===== */
-  header.site{position:sticky;top:0;z-index:60;background:var(--navy);color:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  header.site{position:sticky;top:0;z-index:70;position:sticky;top:0;z-index:60;background:var(--navy);color:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.25)}
   .topbar{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
   .brand{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
   .brand small{font-size:.72rem;color:var(--on-navy);font-weight:600}
@@ -477,6 +477,7 @@
       <button type="button" class="cart-btn" id="cartOpenBtn" aria-label="فتح سلة التسوق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.16 14h9.69c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.3 5H5.21l-.94-2H1v2h2l3.6 7.59L5.24 17A2 2 0 0 0 7 20h12v-2H7.42a.25.25 0 0 1-.22-.37z"/></svg><span>السلة</span><span class="cart-count hidden" id="cartCount">0</span></button>
     </div>
   </div>
+  <div class="wrap"><div class="chips" id="catChips" role="group" aria-label="تصفية المنتجات حسب القسم"></div></div>
 </header>
 
 <div class="avail-strip" style="text-align:center;padding:9px 12px;font-size:13.5px;font-weight:700;background:rgba(255,106,0,.13)">نوفامارت موجودة حاليًا في مصر والسعودية</div>
@@ -562,7 +563,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
       <input type="search" id="searchInput" placeholder="دوّر على منتج…" aria-label="البحث عن منتج" />
     </div>
-    <div class="chips" id="catChips" role="group" aria-label="تصفية المنتجات حسب القسم"></div>
     <div class="grid" id="grid"></div>
   </section>
 
