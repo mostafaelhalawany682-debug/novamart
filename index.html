@@ -2718,7 +2718,11 @@ cartForm.addEventListener("submit", function(e){
       window.addEventListener("load", function(){
         try {
           var reg = navigator.serviceWorker.register("sw.js");
-          if (reg && typeof reg.catch === "function") reg.catch(function(){});
+          if (reg && typeof reg.then === "function") reg.then(function(r){ try{ r.update(); }catch(e){} }).catch(function(){});
+          var refreshed = false;
+          navigator.serviceWorker.addEventListener("controllerchange", function(){
+            if (refreshed) return; refreshed = true; window.location.reload();
+          });
         } catch (e) {}
       });
     }

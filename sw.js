@@ -1,5 +1,5 @@
 // Novamart service worker: network-first pages (each cached under its own URL), cache-first static assets (same-origin, successful responses only)
-const CACHE = 'novamart-v2';
+const CACHE = 'novamart-v3';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
