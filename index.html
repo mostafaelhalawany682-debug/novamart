@@ -101,7 +101,7 @@
   .search-box svg{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:12px;width:19px;height:19px;fill:var(--muted);pointer-events:none}
   .search-box input{width:100%;border:1.5px solid var(--line);border-radius:var(--r-btn);padding:10px 40px 10px 12px;background:var(--surface);color:var(--ink)}
   .search-box input:focus{outline:none;border-color:var(--gold-dark);background:var(--card)}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px;position:sticky;top:0;z-index:60;background:var(--card);padding:8px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:0 0 auto}
   .chips button{background:var(--bg);border:1px solid var(--line);color:var(--navy);font-weight:800;font-size:.85rem;padding:6px 14px;border-radius:var(--r-pill);cursor:pointer;min-height:2.25rem}
   .chips button:hover{border-color:var(--gold)}
   .chips button.active{background:var(--navy);color:var(--card);border-color:var(--navy)}
@@ -1386,18 +1386,18 @@ function nmSubmit(payload){
 }
 
 var CATS = [
-  {id:"all", name:"الكل"},
-  {id:"deals", name:"عروض النهارده"},
-  {id:"under200", name:"أقل من 200 جنيه"},
-  {id:"under350", name:"أقل من 350 جنيه"},
-  {id:"home", name:"المنزل والمطبخ"},
-  {id:"beauty", name:"المكياج والعناية"},
-  {id:"electronics", name:"إلكترونيات وإكسسوارات"},
-  {id:"kids", name:"أطفال وألعاب"},
-  {id:"cars", name:"سيارات"},
-  {id:"winter", name:"الشتاء والدفا"},
-  {id:"fun", name:"ترفيه وألعاب"},
-  {id:"tools", name:"أدوات وعدد"}
+  {id:"all", name:"🛍️ الكل"},
+  {id:"deals", name:"🔥 عروض النهارده"},
+  {id:"under200", name:"💸 أقل من 200 جنيه"},
+  {id:"under350", name:"🏷️ أقل من 350 جنيه"},
+  {id:"home", name:"🏠 المنزل والمطبخ"},
+  {id:"beauty", name:"💄 المكياج والعناية"},
+  {id:"electronics", name:"🎧 إلكترونيات وإكسسوارات"},
+  {id:"kids", name:"🧸 أطفال وألعاب"},
+  {id:"cars", name:"🚗 سيارات"},
+  {id:"winter", name:"🧣 الشتاء والدفا"},
+  {id:"fun", name:"🎮 ترفيه وألعاب"},
+  {id:"tools", name:"🛠️ أدوات وعدد"}
 ];
 
 var PRODUCTS = [
