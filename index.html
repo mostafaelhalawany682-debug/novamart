@@ -791,8 +791,8 @@
   <section class="block" id="partners">
     <h2>شركاء نوفامارت — اكسب من البيع معانا</h2>
     <p>بيع باسم نوفامارت وبأسعار المتجر الثابتة، من غير ما تشتري بضاعة ولا تخزن. إحنا نتولى التأكيد والشحن والتحصيل عند الاستلام، وانت تاخد <b>عمولة قوية من أول يوم</b> عن كل طلب يوصل ويتسلم فعلاً. الصرف وقتي في نفس يوم التسليم ومن غير حد أدنى، فودافون كاش أو إنستاباي. سعر العميل ثابت ومش بيتغير بسببك.</p>
-    <p><b>عمولتك من كل منتج قدامك قبل ما تبيع:</b></p>
-    <div id="partnerList"></div>
+    <p><b>سجل الأول عشان تشوف عمولتك من كل منتج:</b></p>
+    <div id="partnerList" style="display:none"></div>
     <p><b>ابدأ دلوقتي:</b> اكتب اسمك ورقم موبايلك ورقم محفظتك، وهيطلع لك رابطك الشخصي فوراً. انشره مع صور منتجاتنا، وأي طلب ييجي من رابطك يتسجل باسمك تلقائياً وعمولته تتحول لك وقتي يوم التسليم.</p>
     <div style="display:grid;gap:10px;max-width:480px">
       <input type="text" id="partnerName" placeholder="اسمك" style="padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px" />
@@ -2986,6 +2986,7 @@ var PARTNER_COMM={"NM-01": 150, "NM-02": 160, "NM-03": 130, "NM-04": 130, "NM-05
     var saved=localStorage.getItem("nm_partner");
     if(saved){ var f=document.getElementById("fPartnerCode"); if(f) f.value=saved; }
   }catch(e){}
+  try{ if(localStorage.getItem("nm_partner_joined")){ var pl0=document.getElementById("partnerList"); if(pl0) pl0.style.display="block"; } }catch(e){}
   var btn=document.getElementById("partnerJoin");
   if(btn) btn.addEventListener("click",function(){
     var name=document.getElementById("partnerName").value.trim();
@@ -2996,6 +2997,8 @@ var PARTNER_COMM={"NM-01": 150, "NM-02": 160, "NM-03": 130, "NM-04": 130, "NM-05
     var code=(name.replace(/[^a-zA-Z0-9]/g,"").slice(0,4)||"nv")+phone.slice(-4);
     var link=location.origin+location.pathname+"?p="+code;
     out.innerHTML="رابطك الشخصي جاهز، انسخه وانشره:<br/>"+link;
+    try{localStorage.setItem("nm_partner_joined",code);}catch(e){}
+    var pl=document.getElementById("partnerList"); if(pl) pl.style.display="block";
     try{
       fetch(ORDER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         access_key:ORDER_ACCESS_KEY,subject:"شريك جديد — نوفامارت",from_name:"نوفامارت",
