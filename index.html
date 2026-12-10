@@ -1790,7 +1790,7 @@ function render(){
       if (c.id === "all" || c.id === "deals" || c.id === "under200" || c.id === "under350" || c.id === "winter") return;
       var items = list.filter(function(p){ return p.cat === c.id; });
       if (!items.length) return;
-      html += '<h3 class="cat-head">' + c.name + '</h3>';
+      html += '<h3 class="cat-head">' + (c.icon||'') + ' ' + c.name + '</h3>';
       html += items.map(function(p){ return cardHTML(p, PRODUCTS.indexOf(p)); }).join("");
     });
     grid.innerHTML = html;
