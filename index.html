@@ -2287,7 +2287,7 @@ requestForm.addEventListener("submit", function(e){
   }).join("");
   chips.addEventListener("click", function(e){
     var b = e.target.closest("button[data-cat]");
-    if (b){ activeCat = b.getAttribute("data-cat"); render(); }
+    if (b){ activeCat = b.getAttribute("data-cat"); render(); var shop=document.getElementById("shop"); if(shop) shop.scrollIntoView({behavior:"smooth"}); }
   });
   document.getElementById("searchInput").addEventListener("input", function(e){
     searchTerm = e.target.value;
