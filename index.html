@@ -791,8 +791,7 @@
   <section class="block" id="partners">
     <h2>شركاء نوفامارت — اكسب من البيع معانا</h2>
     <p>بيع باسم نوفامارت وبأسعار المتجر الثابتة، من غير ما تشتري بضاعة ولا تخزن. إحنا نتولى التأكيد والشحن والتحصيل عند الاستلام، وانت تاخد <b>عمولة قوية من أول يوم</b> عن كل طلب يوصل ويتسلم فعلاً. الصرف وقتي في نفس يوم التسليم ومن غير حد أدنى، فودافون كاش أو إنستاباي. سعر العميل ثابت ومش بيتغير بسببك.</p>
-    <p><b>سجل الأول عشان تشوف عمولتك من كل منتج:</b></p>
-    <div id="partnerList" style="display:none"></div>
+    <p><b>بعد التسجيل هتشوف عمولتك من كل منتج وانت بتطلب:</b></p>
     <p><b>ابدأ دلوقتي:</b> اكتب اسمك ورقم موبايلك ورقم محفظتك، وهيطلع لك رابطك الشخصي فوراً. انشره مع صور منتجاتنا، وأي طلب ييجي من رابطك يتسجل باسمك تلقائياً وعمولته تتحول لك وقتي يوم التسليم.</p>
     <div style="display:grid;gap:10px;max-width:480px">
       <input type="text" id="partnerName" placeholder="اسمك" style="padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px" />
@@ -1623,7 +1622,9 @@ function cardHTML(p, idx){
     '<div class="body"><span class="p-cat">' + catName(p.cat) + '</span><h3>' + esc(p.name) + '</h3>' +
     descHTML + badge + priceRow +
     '<button type="button" class="buy-btn" data-buy="' + idx + '">اشتري دلوقتي</button>' +
-    '<button type="button" class="add-cart-btn" data-add-cart="' + idx + '">أضف للسلة</button></div></article>';
+    '<button type="button" class="add-cart-btn" data-add-cart="' + idx + '">أضف للسلة</button>' +
+    (function(){ try{ return localStorage.getItem("nm_partner_joined") ? '<button type="button" class="add-cart-btn" data-share="' + idx + '">انسخ منشور البيع</button>' : ''; }catch(e){ return ''; } })() +
+    '</div></article>';
 }
 
 function renderDeals(){
@@ -1795,6 +1796,11 @@ function openOrder(idx){
   document.getElementById("opPrice").textContent = opSale !== null
     ? fmt(opSale) + " بدل " + fmt(currentProduct.price) + " — عرض الشتاء"
     : fmt(currentProduct.price);
+  try{
+    if (localStorage.getItem("nm_partner_joined") && window.PARTNER_COMM && window.PARTNER_COMM[currentProduct.code]) {
+      document.getElementById("opPrice").textContent += " — عمولتك من القطعة دي " + window.PARTNER_COMM[currentProduct.code] + " جنيه";
+    }
+  }catch(e){}
   var opBundle = document.getElementById("opBundle");
   if (currentProduct.bundle2) {
     opBundle.textContent = "باقة قطعتين بـ " + fmt(currentProduct.bundle2) + " بدل " + fmt(currentProduct.price * 2) + " — اطلب كمية 2 وتتطبّق تلقائيًا";
@@ -2152,6 +2158,16 @@ function closeRequest(){
   document.body.classList.remove("no-scroll");
 }
 document.addEventListener("click", function(e){
+  var sh = e.target.closest ? e.target.closest("[data-share]") : null;
+  if (sh) {
+    var p = PRODUCTS[parseInt(sh.getAttribute("data-share"),10)];
+    var code = ""; try{ code = localStorage.getItem("nm_partner_joined") || ""; }catch(err){}
+    var link = location.origin + location.pathname + "?p=" + encodeURIComponent(code);
+    var txt = p.name + "\nالسعر: " + fmt(effPrice(p)) + " والدفع عند الاستلام\nاطلب من هنا: " + link;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    sh.textContent = "اتنسخ، الصقه في أي جروب";
+    return;
+  }
   var b = e.target.closest("[data-open-request]");
   if (b) openRequest();
 });
@@ -2968,10 +2984,10 @@ cartForm.addEventListener("submit", function(e){
 </script>
 
 <script>
-var PARTNER_COMM={"NM-01": 150, "NM-02": 160, "NM-03": 130, "NM-04": 130, "NM-05": 40, "NM-06": 130, "NM-07": 200, "NM-08": 165, "NM-09": 165, "NM-10": 55, "NM-11": 40, "NM-12": 95, "NM-13": 120, "NM-14": 55, "NM-15": 35, "NM-16": 100, "NM-17": 180, "NM-18": 200, "NM-19": 80, "NM-20": 45, "NM-21": 95, "NM-22": 75, "NM-23": 170, "NM-24": 100, "NM-25": 95, "NM-26": 130, "NM-27": 50, "NM-28": 200, "NM-29": 95, "NM-30": 150, "NM-33": 200, "NM-34": 80, "NM-35": 95, "NM-36": 40, "NM-37": 135, "NM-38": 145, "NM-39": 200, "NM-40": 155, "NM-41": 145, "NM-42": 120, "NM-43": 200, "NM-44": 160, "NM-45": 175, "NM-46": 40, "NM-47": 160, "NM-48": 90, "NM-49": 45, "NM-50": 200, "NM-51": 175, "NM-52": 35, "NM-53": 130, "NM-54": 85, "NM-55": 45, "NM-56": 125, "NM-57": 90, "NM-58": 175, "NM-59": 165, "NM-60": 120, "NM-61": 125, "NM-62": 90, "NM-63": 195, "NM-64": 80, "NM-65": 175, "NM-66": 100, "NM-67": 60, "NM-68": 200, "NM-69": 200, "NM-70": 55, "NM-71": 65, "NM-72": 135, "NM-73": 60, "NM-74": 155, "NM-75": 175, "NM-76": 85, "NM-77": 160, "NM-78": 160, "NM-79": 100, "NM-80": 85, "NM-81": 45, "NM-82": 80, "NM-83": 90, "NM-84": 40, "NM-85": 80, "NM-86": 100, "NM-87": 50, "NM-88": 95, "NM-89": 85, "NM-90": 155, "NM-91": 80, "NM-92": 150, "NM-93": 85, "NM-94": 150, "NM-95": 160, "NM-96": 155, "NM-97": 60, "NM-98": 50, "NM-99": 85, "NM-100": 95, "NM-101": 100, "NM-102": 100, "NM-103": 165, "NM-104": 100, "NM-105": 50, "NM-106": 100, "NM-107": 60};
+window.PARTNER_COMM={"NM-01": 150, "NM-02": 160, "NM-03": 130, "NM-04": 130, "NM-05": 40, "NM-06": 130, "NM-07": 200, "NM-08": 165, "NM-09": 165, "NM-10": 55, "NM-11": 40, "NM-12": 95, "NM-13": 120, "NM-14": 55, "NM-15": 35, "NM-16": 100, "NM-17": 180, "NM-18": 200, "NM-19": 80, "NM-20": 45, "NM-21": 95, "NM-22": 75, "NM-23": 170, "NM-24": 100, "NM-25": 95, "NM-26": 130, "NM-27": 50, "NM-28": 200, "NM-29": 95, "NM-30": 150, "NM-33": 200, "NM-34": 80, "NM-35": 95, "NM-36": 40, "NM-37": 135, "NM-38": 145, "NM-39": 200, "NM-40": 155, "NM-41": 145, "NM-42": 120, "NM-43": 200, "NM-44": 160, "NM-45": 175, "NM-46": 40, "NM-47": 160, "NM-48": 90, "NM-49": 45, "NM-50": 200, "NM-51": 175, "NM-52": 35, "NM-53": 130, "NM-54": 85, "NM-55": 45, "NM-56": 125, "NM-57": 90, "NM-58": 175, "NM-59": 165, "NM-60": 120, "NM-61": 125, "NM-62": 90, "NM-63": 195, "NM-64": 80, "NM-65": 175, "NM-66": 100, "NM-67": 60, "NM-68": 200, "NM-69": 200, "NM-70": 55, "NM-71": 65, "NM-72": 135, "NM-73": 60, "NM-74": 155, "NM-75": 175, "NM-76": 85, "NM-77": 160, "NM-78": 160, "NM-79": 100, "NM-80": 85, "NM-81": 45, "NM-82": 80, "NM-83": 90, "NM-84": 40, "NM-85": 80, "NM-86": 100, "NM-87": 50, "NM-88": 95, "NM-89": 85, "NM-90": 155, "NM-91": 80, "NM-92": 150, "NM-93": 85, "NM-94": 150, "NM-95": 160, "NM-96": 155, "NM-97": 60, "NM-98": 50, "NM-99": 85, "NM-100": 95, "NM-101": 100, "NM-102": 100, "NM-103": 165, "NM-104": 100, "NM-105": 50, "NM-106": 100, "NM-107": 60};
 (function(){
   var el=document.getElementById("partnerList"); if(!el||typeof PRODUCTS==="undefined") return;
-  var rows=PRODUCTS.filter(function(p){return PARTNER_COMM[p.code];}).map(function(p){return {name:p.name,price:p.price,comm:PARTNER_COMM[p.code]};});
+  var rows=PRODUCTS.filter(function(p){return window.PARTNER_COMM[p.code];}).map(function(p){return {name:p.name,price:p.price,comm:window.PARTNER_COMM[p.code]};});
   rows.sort(function(a,b){return b.comm-a.comm;});
   el.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:right;padding:8px;border-bottom:2px solid #f5c542">المنتج</th><th style="padding:8px;border-bottom:2px solid #f5c542">سعر البيع</th><th style="padding:8px;border-bottom:2px solid #f5c542">عمولتك</th></tr>'+rows.map(function(r){return '<tr><td style="padding:8px;border-bottom:1px solid #ddd">'+r.name+'</td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:center">'+r.price+' جنيه</td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:center;font-weight:800">'+r.comm+' جنيه</td></tr>';}).join("")+'</table>';
 })();
