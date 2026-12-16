@@ -1934,7 +1934,7 @@ function inActiveCat(p){
   if (activeCat === "deals") return salePrice(p) !== null;
   if (activeCat === "under200") return effPrice(p) < 200;
   if (activeCat === "under350") return effPrice(p) < 350;
-  if (activeCat === "winter") return p.winter === true || /بطانية|لحاف|دفاية|شتو|موكيت/i.test(p.name);
+  if (activeCat === "winter") return p.winter === true;
   if (activeCat === "fun") return p.cat === "fun" || (p.cat === "electronics" && /game|ألعاب|R36S/i.test(p.name));
   return p.cat === activeCat;
 }
