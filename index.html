@@ -1358,6 +1358,39 @@ function nmSafe(payload){
   });
   return out;
 }
+/* نسبة الحملة: تلتقط UTM من الرابط وتحفظها 7 أيام على جهاز العميل،
+   وتُرفق مع الطلب حتى يُعرف مصدره وزاويته التسويقية بدقة. */
+function nmAttribution(){
+  function clean(v){ return (v||"").toString().trim().slice(0,48); }
+  var q = new URLSearchParams(location.search);
+  var cur = {
+    source: clean(q.get("utm_source")),
+    medium: clean(q.get("utm_medium")),
+    campaign: clean(q.get("utm_campaign")),
+    content: clean(q.get("utm_content")),
+    ts: Date.now()
+  };
+  try{
+    if (cur.source || cur.campaign || cur.content){
+      window.localStorage.setItem("nm_attribution", JSON.stringify(cur));
+      return cur;
+    }
+    var saved = JSON.parse(window.localStorage.getItem("nm_attribution") || "null");
+    if (saved && saved.ts && (Date.now() - saved.ts) < 7*24*60*60*1000) return saved;
+  }catch(e){}
+  return null;
+}
+function nmAddAttribution(payload){
+  var a = nmAttribution();
+  if (!a) return payload;
+  if (a.source) payload["مصدر الحملة"] = a.source;
+  if (a.medium) payload["وسيلة الحملة"] = a.medium;
+  if (a.campaign) payload["اسم الحملة"] = a.campaign;
+  if (a.content) payload["زاوية الحملة"] = a.content;
+  return payload;
+}
+
+try{ nmAttribution(); }catch(e){}
 function nmSubmitOnce(payload){
   return fetch(ORDER_ENDPOINT, {
     method: "POST",
@@ -1366,6 +1399,7 @@ function nmSubmitOnce(payload){
   }).then(function(res){ return res.json(); }).catch(function(){ return { success: false }; });
 }
 function nmSubmit(payload){
+  try{ if (payload && /طلب جديد|طلب سلة/.test(payload.subject||"")) nmAddAttribution(payload); }catch(e){}
   return nmSubmitOnce(payload).then(function(data){
     if (data && data.success === true) return data;
     return new Promise(function(resolve){ setTimeout(resolve, 1200); }).then(function(){
